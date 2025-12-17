@@ -3,7 +3,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useChatStore } from '@/stores/useChatStore'
-import { useSocket } from './useSocket'
 import type { MessageWithStatus } from '@/types'
 
 interface SessionParticipant {
@@ -42,7 +41,6 @@ export function useMessages(sessionId: string) {
     setLoadingMessages,
   } = useChatStore()
 
-  const { sendMessage: socketSend, isConnected } = useSocket()
   const cachedSessionData = sessionDataCache[sessionId]
   const existingMessages = messages[sessionId]
   
@@ -125,25 +123,21 @@ export function useMessages(sessionId: string) {
 
       addMessage(sessionId, tempMessage)
 
-      if (isConnected) {
-        socketSend(sessionId, content, tempId)
-      } else {
-        try {
-          const res = await fetch('/api/chat/messages', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ sessionId, content }),
-          })
+      try {
+        const res = await fetch('/api/chat/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId, content, tempId }),
+        })
 
-          if (!res.ok) throw new Error('Failed to send message')
-          const data = await res.json()
-          replaceMessageByTempId(sessionId, tempId, { ...data, status: 'sent' })
-        } catch {
-          updateMessageStatus(sessionId, tempId, 'failed')
-        }
+        if (!res.ok) throw new Error('Failed to send message')
+        const data = await res.json()
+        replaceMessageByTempId(sessionId, tempId, { ...data, status: 'sent' })
+      } catch {
+        updateMessageStatus(sessionId, tempId, 'failed')
       }
     },
-    [sessionId, authSession, isConnected, socketSend, addMessage, replaceMessageByTempId, updateMessageStatus]
+    [sessionId, authSession, addMessage, replaceMessageByTempId, updateMessageStatus]
   )
 
   return {

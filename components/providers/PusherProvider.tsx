@@ -217,7 +217,7 @@ export function useGroupChannel(groupId: string | null) {
     })
 
     channel.bind('message:edited', (data: { messageId: string; content: string; editedAt: Date }) => {
-      editMessage(groupId, data.messageId, data.content, new Date(data.editedAt))
+      editMessage(groupId, data.messageId, data.content)
     })
 
     channel.bind('message:deleted', (data: { messageId: string }) => {
