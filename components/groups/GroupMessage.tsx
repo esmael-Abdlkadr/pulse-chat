@@ -58,7 +58,7 @@ export const GroupMessage = memo(function GroupMessage({
   onDeleteForMe,
   onDeleteForAll,
 }: GroupMessageProps) {
-  const displayName = isAI ? 'Shipper' : senderName || 'Unknown'
+  const displayName = isAI ? 'Pulse' : senderName || 'Unknown'
   const [swipeOffset, setSwipeOffset] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 })
@@ -324,7 +324,7 @@ export const GroupMessage = memo(function GroupMessage({
                     'text-xs font-medium truncate',
                     isOwn ? 'text-primary-foreground/70' : 'text-primary'
                   )}>
-                    {replyTo.isAI ? 'Shipper' : (replyTo.senderName || 'Unknown')}
+                    {replyTo.isAI ? 'Pulse' : (replyTo.senderName || 'Unknown')}
                   </p>
                   <p className={cn(
                     'text-xs truncate',

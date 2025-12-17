@@ -74,7 +74,7 @@ export function GroupChat({
               {group.aiEnabled && (
                 <span className="block mt-2">
                   <Bot className="h-4 w-4 inline mr-1" />
-                  Type <span className="font-mono bg-muted px-1 rounded">@shipper</span> to chat with AI
+                  Type <span className="font-mono bg-muted px-1 rounded">@pulse</span> to chat with AI
                 </span>
               )}
             </p>
@@ -110,7 +110,7 @@ export function GroupChat({
               <GroupMessage
                 id="streaming"
                 content={streamingContent}
-                senderName="Shipper"
+                senderName="Pulse"
                 senderImage={null}
                 isAI={true}
                 isOwn={false}
@@ -122,7 +122,7 @@ export function GroupChat({
             {aiTyping && !streamingContent && (
               <div className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground">
                 <Bot className="h-4 w-4 text-blue-500" />
-                <span>Shipper is typing</span>
+                <span>Pulse is typing</span>
                 <Loader2 className="h-3 w-3 animate-spin" />
               </div>
             )}

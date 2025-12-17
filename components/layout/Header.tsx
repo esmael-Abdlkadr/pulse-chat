@@ -34,7 +34,7 @@ export function Header() {
       <div className="flex h-14 items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <MessageCircle className="h-6 w-6 text-primary" />
-          <span className="font-semibold text-lg hidden sm:inline-block">Shipper Chat</span>
+          <span className="font-semibold text-lg hidden sm:inline-block">Pulse</span>
         </div>
 
         <DropdownMenu>

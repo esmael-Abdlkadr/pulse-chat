@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Shipper Chat',
+  title: 'Pulse',
   description: 'Real-time chat application with AI assistant',
 }
 

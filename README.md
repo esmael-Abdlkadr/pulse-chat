@@ -1,8 +1,8 @@
-# 🚀 Shipper Chat
+# 🚀 Pulse
 
 A modern real-time chat application with AI-powered features, group collaboration, and smart task management.
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-shipper--chat--app.fly.dev-blue?style=for-the-badge)](https://shipper-chat-app.fly.dev)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-pulse--chat.vercel.app-blue?style=for-the-badge)](https://pulse-chat.vercel.app)
 
 ---
 
@@ -11,10 +11,10 @@ A modern real-time chat application with AI-powered features, group collaboratio
 [![Watch Demo](https://img.shields.io/badge/▶️_Watch_Demo_on_Loom-FF0000?style=for-the-badge&logo=loom&logoColor=white)](https://www.loom.com/share/e6ce43ef72d24ca89f715a2ca0285789)
 
 <a href="https://www.loom.com/share/e6ce43ef72d24ca89f715a2ca0285789">
-  <img src="https://cdn.loom.com/sessions/thumbnails/e6ce43ef72d24ca89f715a2ca0285789-with-play.gif" alt="Shipper Chat Demo" width="600" />
+  <img src="https://cdn.loom.com/sessions/thumbnails/e6ce43ef72d24ca89f715a2ca0285789-with-play.gif" alt="Pulse Chat Demo" width="600" />
 </a>
 
-> *Click above to watch a full walkthrough of Shipper Chat*
+> *Click above to watch a full walkthrough of Pulse*
 
 ---
 
@@ -32,17 +32,17 @@ A modern real-time chat application with AI-powered features, group collaboratio
 - Mention users with `@username`
 - Group-specific settings and roles
 
-### 🤖 AI Assistant (Shipper)
+### 🤖 AI Assistant (Pulse)
 - Chat with AI in 1-on-1 conversations
-- Mention `@shipper` in group chats for AI help
+- Mention `@pulse` in group chats for AI help
 - Switch between **GPT-4o** and **Gemini** models
 - Smart context-aware responses
 
 ### ✅ Smart Task Tracking
 - AI automatically detects task commitments in messages
-- Assign tasks with `@shipper:assign @user task description`
-- View tasks with `@shipper:tasks`
-- Get daily summaries with `@shipper:summarize`
+- Assign tasks with `@pulse:assign @user task description`
+- View tasks with `@pulse:tasks`
+- Get daily summaries with `@pulse:summarize`
 
 ### 🎯 Rich Interactions
 - React to messages with emojis (👍 ❤️ 😂 😮 😢 🙏)
@@ -68,13 +68,13 @@ A modern real-time chat application with AI-powered features, group collaboratio
 
 ## 🌐 Live Demo
 
-Try it now: **[shipper-chat-app.fly.dev](https://shipper-chat-app.fly.dev)**
+Try it now: **[pulse-chat.vercel.app](https://pulse-chat.vercel.app)**
 
 ---
 
 ## 🛠️ Run Locally
 
-Want to run Shipper Chat on your own machine?
+Want to run Pulse on your own machine?
 
 ### Quick Start
 
@@ -121,6 +121,12 @@ OPENAI_API_KEY="your-openai-key"
 # Email (Resend)
 RESEND_API_KEY="your-resend-key"
 EMAIL_FROM="noreply@yourdomain.com"
+
+# Pusher (Real-time)
+NEXT_PUBLIC_PUSHER_KEY="your-pusher-key"
+NEXT_PUBLIC_PUSHER_CLUSTER="your-cluster"
+PUSHER_APP_ID="your-app-id"
+PUSHER_SECRET="your-pusher-secret"
 ```
 
 ---
@@ -128,10 +134,6 @@ EMAIL_FROM="noreply@yourdomain.com"
 ## 🤝 Contributing
 
 Contributions are welcome! Feel free to open issues or submit PRs.
-
----
-
-
 
 ---
 

@@ -6,7 +6,7 @@ import { getAIProvider, parseModelFromMention, DEFAULT_MODEL } from '@/lib/ai/pr
 
 type RouteParams = { params: Promise<{ id: string }> }
 
-// POST /api/groups/[id]/ai - Trigger AI response for @shipper mention or reply to AI
+// POST /api/groups/[id]/ai - Trigger AI response for @pulse mention or reply to AI
 export async function POST(request: NextRequest, { params }: RouteParams) {
   try {
     const session = await auth()
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       return new Response('AI is disabled for this group', { status: 403 })
     }
 
-    // Parse model from trigger content (e.g., @shipper:openai, @shipper:gpt)
+    // Parse model from trigger content (e.g., @pulse:openai, @pulse:gpt)
     const resolvedModel = triggerContent 
       ? parseModelFromMention(triggerContent) 
       : DEFAULT_MODEL
@@ -116,7 +116,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
                 id: aiMessage.replyTo.id,
                 content: aiMessage.replyTo.content,
                 senderName: aiMessage.replyTo.isAI
-                  ? 'Shipper'
+                  ? 'Pulse'
                   : aiMessage.replyTo.sender?.name || 'Unknown',
                 isAI: aiMessage.replyTo.isAI,
               }

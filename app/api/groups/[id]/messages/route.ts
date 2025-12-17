@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { triggerGroupEvent, triggerUserEvent } from '@/lib/pusher/server'
 
 type RouteParams = { params: Promise<{ id: string }> }
 
@@ -64,7 +65,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         id: m.id,
         content: isDeleted ? '' : m.content,
         senderId: m.senderId,
-        senderName: m.isAI ? 'Shipper' : m.sender?.name || 'Unknown',
+        senderName: m.isAI ? 'Pulse' : m.sender?.name || 'Unknown',
         senderImage: m.isAI ? null : m.sender?.image || null,
         isAI: m.isAI,
         createdAt: m.createdAt,
@@ -74,7 +75,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
           ? {
               id: m.replyTo.id,
               content: m.replyTo.deletedAt ? '' : m.replyTo.content,
-              senderName: m.replyTo.isAI ? 'Shipper' : m.replyTo.sender?.name || 'Unknown',
+              senderName: m.replyTo.isAI ? 'Pulse' : m.replyTo.sender?.name || 'Unknown',
               isAI: m.replyTo.isAI,
               isDeleted: m.replyTo.deletedAt !== null,
             }
@@ -96,7 +97,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     const { id: groupId } = await params
-    const { content, replyToId } = await request.json()
+    const { content, replyToId, tempId } = await request.json()
 
     if (!content?.trim()) {
       return NextResponse.json({ error: 'Message content is required' }, { status: 400 })
@@ -152,11 +153,23 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         ? {
             id: message.replyTo.id,
             content: message.replyTo.content,
-            senderName: message.replyTo.isAI ? 'Shipper' : message.replyTo.sender?.name || 'Unknown',
+            senderName: message.replyTo.isAI ? 'Pulse' : message.replyTo.sender?.name || 'Unknown',
             isAI: message.replyTo.isAI,
           }
         : null,
     }
+
+    // Confirm to sender
+    if (tempId) {
+      await triggerUserEvent(session.user.id, 'group:message:confirm', {
+        groupId,
+        tempId,
+        message: formattedMessage,
+      })
+    }
+
+    // Broadcast to group channel (all members except sender will receive via subscription)
+    await triggerGroupEvent(groupId, 'message:new', { message: formattedMessage })
 
     return NextResponse.json(formattedMessage)
   } catch {

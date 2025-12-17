@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { parseShipperCommand, ShipperCommand } from '@/lib/ai/commands'
+import { parsePulseCommand, PulseCommand } from '@/lib/ai/commands'
 import { generateGroupSummary } from '@/lib/ai/summaryGenerator'
 
 type RouteParams = { params: Promise<{ id: string }> }
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       return new Response('Not a member', { status: 403 })
     }
 
-    const command = parseShipperCommand(message)
+    const command = parsePulseCommand(message)
     if (!command) {
       return NextResponse.json({ handled: false })
     }
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 }
 
 async function handleCommand(
-  command: ShipperCommand,
+  command: PulseCommand,
   groupId: string,
   userId: string
 ): Promise<{ type: string; content: string; data?: unknown }> {
@@ -95,7 +95,7 @@ async function handleTasksCommand(
   if (tasks.length === 0) {
     return {
       type: 'tasks',
-      content: '📋 No active tasks found.\n\nUse `@shipper:assign @user task description` to create one!',
+      content: '📋 No active tasks found.\n\nUse `@pulse:assign @user task description` to create one!',
     }
   }
 
@@ -120,7 +120,7 @@ async function handleTasksCommand(
     })
   }
 
-  content += '\nUse `@shipper:done` to mark your task complete!'
+  content += '\nUse `@pulse:done` to mark your task complete!'
 
   return { type: 'tasks', content, data: { tasks } }
 }
@@ -157,7 +157,7 @@ async function handleDoneCommand(
   if (!task) {
     return {
       type: 'done',
-      content: "🤔 Couldn't find a matching task. Use `@shipper:tasks` to see your active tasks.",
+      content: "🤔 Couldn't find a matching task. Use `@pulse:tasks` to see your active tasks.",
     }
   }
 

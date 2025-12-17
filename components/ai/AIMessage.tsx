@@ -44,7 +44,7 @@ export function AIMessage({ role, content, isStreaming }: AIMessageProps) {
         <div className="flex-1 min-w-0 space-y-2">
           <div className="flex items-center gap-2">
             <span className="font-medium text-sm">
-              {isUser ? 'You' : 'Shipper'}
+              {isUser ? 'You' : 'Pulse'}
             </span>
             {!isUser && !isStreaming && (
               <Button

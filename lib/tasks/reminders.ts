@@ -66,7 +66,7 @@ export function formatReminderMessage(task: {
   assignee: { name: string | null }
 }): string {
   const name = task.assignee.name || 'Hey'
-  return `⏰ Reminder: ${name}, don't forget to complete: **${task.description}**\n\nUpdate us when you're done! Use \`@shipper:done\` to mark it complete.`
+  return `⏰ Reminder: ${name}, don't forget to complete: **${task.description}**\n\nUpdate us when you're done! Use \`@pulse:done\` to mark it complete.`
 }
 
 export async function checkAndProcessReminders(

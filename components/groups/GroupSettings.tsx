@@ -158,9 +158,9 @@ export function GroupSettings({
               <div className="flex items-center gap-3">
                 <Bot className="h-5 w-5 text-blue-500" />
                 <div>
-                  <p className="font-medium">Shipper AI</p>
+                  <p className="font-medium">Pulse AI</p>
                   <p className="text-sm text-muted-foreground">
-                    Allow @shipper mentions in this group
+                    Allow @pulse mentions in this group
                   </p>
                 </div>
               </div>

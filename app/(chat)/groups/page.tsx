@@ -129,7 +129,7 @@ export default function GroupsPage() {
         </div>
         <h1 className="text-2xl font-bold mb-2">Group Chats</h1>
         <p className="text-muted-foreground max-w-md mb-6">
-          Create a group to chat with friends, family, or colleagues. You can even invite @shipper to join the conversation!
+          Create a group to chat with friends, family, or colleagues. You can even invite @pulse to join the conversation!
         </p>
         <Button onClick={() => setCreateModalOpen(true)} size="lg">
           Create New Group

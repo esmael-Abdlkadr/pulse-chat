@@ -134,7 +134,7 @@ export default function SettingsPage() {
         </Button>
 
         <p className="text-center text-xs text-muted-foreground pb-4">
-          Shipper Chat v0.1.0
+          Pulse v0.1.0
         </p>
       </div>
     </div>

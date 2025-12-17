@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { GroupMessage } from '@/stores/useGroupStore'
 import { AI_MODELS } from '@/lib/ai/config'
 
-const SHIPPER_COMMANDS = [
+const PULSE_COMMANDS = [
   { id: 'tasks', icon: '📋', name: 'Tasks', description: 'View active tasks' },
   { id: 'done', icon: '✅', name: 'Done', description: 'Mark task complete' },
   { id: 'assign', icon: '👤', name: 'Assign', description: '@user task' },
@@ -53,10 +53,10 @@ export function GroupInput({
   
   // User mention autocomplete
   const mentionMatch = useMemo(() => {
-    // Match @word at end of message, but not @shipper
+    // Match @word at end of message, but not @pulse
     const match = message.match(/@(\w*)$/i)
     if (!match) return null
-    if (match[1].toLowerCase().startsWith('shipper')) return null
+    if (match[1].toLowerCase().startsWith('pulse')) return null
     return match[1].toLowerCase()
   }, [message])
   
@@ -139,28 +139,28 @@ export function GroupInput({
   }
 
   const insertMention = (model?: string) => {
-    const mention = model ? `@shipper:${model}` : '@shipper'
+    const mention = model ? `@pulse:${model}` : '@pulse'
     const newMessage = message ? `${message} ${mention} ` : `${mention} `
     setMessage(newMessage)
     textareaRef.current?.focus()
   }
 
-  const hasShipperMention = /@shipper\b/i.test(message)
+  const hasPulseMention = /@pulse\b/i.test(message)
   
-  const hasShipperWithoutModel = useMemo(() => {
-    return /@shipper\b/i.test(message) && !/@shipper:(gemini|openai|gpt|tasks|done|assign|summarize)/i.test(message)
+  const hasPulseWithoutModel = useMemo(() => {
+    return /@pulse\b/i.test(message) && !/@pulse:(gemini|openai|gpt|tasks|done|assign|summarize)/i.test(message)
   }, [message])
   
   const isTypingCommand = useMemo(() => {
-    return message.match(/@shipper:(\w*)$/i) !== null
+    return message.match(/@pulse:(\w*)$/i) !== null
   }, [message])
   
-  const isTaskCommand = /@shipper:(tasks|done|assign|summarize)/i.test(message)
+  const isTaskCommand = /@pulse:(tasks|done|assign|summarize)/i.test(message)
   
-  const showModelSelector = hasShipperWithoutModel && !isEditing && !isTaskCommand
+  const showModelSelector = hasPulseWithoutModel && !isEditing && !isTaskCommand
   
   const commandFilter = useMemo(() => {
-    const match = message.match(/@shipper:(\w*)$/i)
+    const match = message.match(/@pulse:(\w*)$/i)
     return match ? match[1].toLowerCase() : ''
   }, [message])
 
@@ -168,7 +168,7 @@ export function GroupInput({
     if (!isTypingCommand || commandFilter === '') return []
     const filter = commandFilter.toLowerCase()
     if (['gemini', 'openai', 'gpt'].some(m => m.startsWith(filter))) return []
-    return SHIPPER_COMMANDS.filter(cmd => cmd.id.includes(filter) || cmd.name.toLowerCase().includes(filter))
+    return PULSE_COMMANDS.filter(cmd => cmd.id.includes(filter) || cmd.name.toLowerCase().includes(filter))
   }, [isTypingCommand, commandFilter])
   
   const filteredModels = useMemo(() => {
@@ -183,8 +183,8 @@ export function GroupInput({
   
   const selectModel = (modelId: string) => {
     const newMessage = isTypingCommand
-      ? message.replace(/@shipper:\w*$/i, `@shipper:${modelId} `)
-      : message.replace(/@shipper\b/i, `@shipper:${modelId}`)
+      ? message.replace(/@pulse:\w*$/i, `@pulse:${modelId} `)
+      : message.replace(/@pulse\b/i, `@pulse:${modelId}`)
     setMessage(newMessage)
     textareaRef.current?.focus()
   }
@@ -192,10 +192,10 @@ export function GroupInput({
   const selectCommand = (cmdId: string) => {
     const suffix = cmdId === 'assign' ? ' @' : ''
     let newMessage: string
-    if (/@shipper:\w*$/i.test(message)) {
-      newMessage = message.replace(/@shipper:\w*$/i, `@shipper:${cmdId}${suffix}`)
+    if (/@pulse:\w*$/i.test(message)) {
+      newMessage = message.replace(/@pulse:\w*$/i, `@pulse:${cmdId}${suffix}`)
     } else {
-      newMessage = message.replace(/@shipper\b/i, `@shipper:${cmdId}${suffix}`)
+      newMessage = message.replace(/@pulse\b/i, `@pulse:${cmdId}${suffix}`)
     }
     setMessage(newMessage)
     textareaRef.current?.focus()
@@ -233,7 +233,7 @@ export function GroupInput({
           <div className="w-1 h-10 bg-primary rounded-full shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-xs font-medium text-primary">
-              Replying to {replyingTo.isAI ? 'Shipper' : (replyingTo.senderName || 'Unknown')}
+              Replying to {replyingTo.isAI ? 'Pulse' : (replyingTo.senderName || 'Unknown')}
             </p>
             <p className="text-sm text-muted-foreground truncate">{replyingTo.content}</p>
           </div>
@@ -252,9 +252,9 @@ export function GroupInput({
             onClick={() => insertMention()}
             className={cn(
               'shrink-0 h-10 w-10 rounded-full transition-colors',
-              hasShipperMention && 'bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400'
+              hasPulseMention && 'bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400'
             )}
-            title="Mention @shipper"
+            title="Mention @pulse"
           >
             <Bot className="h-5 w-5" />
           </Button>
@@ -273,7 +273,7 @@ export function GroupInput({
                 : replyingTo
                 ? 'Type your reply...'
                 : aiEnabled
-                ? 'Type a message... (Use @shipper for AI)'
+                ? 'Type a message... (Use @pulse for AI)'
                 : placeholder
             }
             disabled={disabled}
@@ -377,7 +377,7 @@ export function GroupInput({
             ))}
           </div>
           <div className="flex gap-2 flex-wrap mt-2 pt-2 border-t border-blue-100 dark:border-blue-900/30">
-            {SHIPPER_COMMANDS.map((cmd) => (
+            {PULSE_COMMANDS.map((cmd) => (
               <button
                 key={cmd.id}
                 onClick={() => selectCommand(cmd.id)}
@@ -397,7 +397,7 @@ export function GroupInput({
         </div>
       )}
 
-      {hasShipperMention && !showModelSelector && !isEditing && filteredCommands.length === 0 && (
+      {hasPulseMention && !showModelSelector && !isEditing && filteredCommands.length === 0 && (
         <div className="px-4 pb-2">
           <p className="text-xs text-blue-600 dark:text-blue-400 flex items-center gap-1">
             <Bot className="h-3 w-3" />
@@ -405,13 +405,13 @@ export function GroupInput({
               <span>Running command...</span>
             ) : (
               <>
-                Shipper will respond
-                {/@shipper:(openai|gpt)/i.test(message) && (
+                Pulse will respond
+                {/@pulse:(openai|gpt)/i.test(message) && (
                   <span className="inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">
                     🤖 GPT-4o
                   </span>
                 )}
-                {/@shipper:gemini/i.test(message) && (
+                {/@pulse:gemini/i.test(message) && (
                   <span className="inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
                     ✨ Gemini
                   </span>

@@ -14,8 +14,8 @@ import {
   MemberSearchModal,
   GroupSettings,
 } from '@/components/groups'
-import { useGroupStore, Group, GroupDetails, GroupMessage } from '@/stores/useGroupStore'
-import { useSocketStore } from '@/stores/useSocketStore'
+import { useGroupStore, GroupMessage } from '@/stores/useGroupStore'
+import { useGroupChannel } from '@/components/providers/PusherProvider'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 
@@ -32,7 +32,9 @@ export default function GroupChatPage() {
   const [settingsOpen, setSettingsOpen] = useState(searchParams.get('settings') === 'true')
   const abortControllerRef = useRef<AbortController | null>(null)
 
-  const { socket } = useSocketStore()
+  // Subscribe to group channel for real-time updates
+  useGroupChannel(groupId)
+
   const {
     groups,
     setGroups,
@@ -66,7 +68,6 @@ export default function GroupChatPage() {
     clearEditingMessage,
   } = useGroupStore()
 
-  // Fetch groups
   const fetchGroups = useCallback(async () => {
     try {
       const res = await fetch('/api/groups')
@@ -79,7 +80,6 @@ export default function GroupChatPage() {
     }
   }, [setGroups])
 
-  // Fetch group details
   const fetchGroupDetails = useCallback(async () => {
     setLoading(true)
     try {
@@ -98,7 +98,6 @@ export default function GroupChatPage() {
     }
   }, [groupId, setActiveGroup, setLoading, router])
 
-  // Fetch messages
   const fetchMessages = useCallback(async () => {
     setLoadingMessages(true)
     try {
@@ -118,54 +117,20 @@ export default function GroupChatPage() {
     fetchGroups()
     fetchGroupDetails()
     fetchMessages()
-    // Clear reply/edit state when changing groups
     clearReplyingTo()
     clearEditingMessage()
   }, [fetchGroups, fetchGroupDetails, fetchMessages, clearReplyingTo, clearEditingMessage])
 
-  // Join/leave group room on socket + listen for edit/delete events
-  useEffect(() => {
-    if (!socket || !groupId) return
-
-    socket.emit('group:join', { groupId })
-
-    // Listen for message edits from other users
-    const handleMessageEdited = (data: { groupId: string; messageId: string; content: string; editedAt: Date }) => {
-      if (data.groupId === groupId) {
-        editMessage(groupId, data.messageId, data.content)
-      }
-    }
-
-    // Listen for message deletes from other users
-    const handleMessageDeleted = (data: { groupId: string; messageId: string }) => {
-      if (data.groupId === groupId) {
-        deleteMessage(groupId, data.messageId)
-      }
-    }
-
-    socket.on('group:message:edited', handleMessageEdited)
-    socket.on('group:message:deleted', handleMessageDeleted)
-
-    return () => {
-      socket.emit('group:leave', { groupId })
-      socket.off('group:message:edited', handleMessageEdited)
-      socket.off('group:message:deleted', handleMessageDeleted)
-    }
-  }, [socket, groupId, editMessage, deleteMessage])
-
-  // Handle reply action
   const handleReply = useCallback((message: GroupMessage) => {
     clearEditingMessage()
     setReplyingTo(message)
   }, [setReplyingTo, clearEditingMessage])
 
-  // Handle edit action - set editing mode
   const handleEdit = useCallback((message: GroupMessage) => {
     clearReplyingTo()
     setEditingMessage(message)
   }, [setEditingMessage, clearReplyingTo])
 
-  // Handle edit message submission
   const handleEditMessage = useCallback(async (messageId: string, content: string) => {
     try {
       const res = await fetch(`/api/groups/${groupId}/messages/${messageId}`, {
@@ -179,27 +144,14 @@ export default function GroupChatPage() {
         throw new Error(error.error || 'Failed to edit message')
       }
 
-      const updated = await res.json()
       editMessage(groupId, messageId, content)
       clearEditingMessage()
-
-      // Broadcast to other users via socket
-      if (socket) {
-        socket.emit('group:message:edit', {
-          groupId,
-          messageId,
-          content,
-          editedAt: updated.editedAt,
-        })
-      }
-
       toast.success('Message edited')
     } catch (error) {
       toast.error((error as Error).message || 'Failed to edit message')
     }
-  }, [groupId, socket, editMessage, clearEditingMessage])
+  }, [groupId, editMessage, clearEditingMessage])
 
-  // Handle delete for me
   const handleDeleteForMe = useCallback(async (messageId: string) => {
     try {
       const res = await fetch(`/api/groups/${groupId}/messages/${messageId}?type=forMe`, {
@@ -218,7 +170,6 @@ export default function GroupChatPage() {
     }
   }, [groupId, hideMessage])
 
-  // Handle delete for all
   const handleDeleteForAll = useCallback(async (messageId: string) => {
     try {
       const res = await fetch(`/api/groups/${groupId}/messages/${messageId}?type=forAll`, {
@@ -231,33 +182,22 @@ export default function GroupChatPage() {
       }
 
       deleteMessage(groupId, messageId)
-
-      // Broadcast to other users via socket
-      if (socket) {
-        socket.emit('group:message:delete', {
-          groupId,
-          messageId,
-        })
-      }
-
       toast.success('Message deleted for everyone')
     } catch (error) {
       toast.error((error as Error).message || 'Failed to delete message')
     }
-  }, [groupId, socket, deleteMessage])
+  }, [groupId, deleteMessage])
 
   const handleSendMessage = useCallback(
     async (content: string, replyToId?: string) => {
-      if (!session?.user?.id || !activeGroup || !socket) return
+      if (!session?.user?.id || !activeGroup) return
 
       const tempId = `temp-${Date.now()}`
       
-      // Get the replied message info for optimistic update
       const repliedMessage = replyToId 
         ? (messages[groupId] || []).find(m => m.id === replyToId)
         : null
 
-      // Optimistic update
       const tempMessage: GroupMessage = {
         id: tempId,
         content,
@@ -276,23 +216,20 @@ export default function GroupChatPage() {
       addMessage(groupId, tempMessage)
       clearReplyingTo()
 
-      // Check for @shipper mention
-      const hasShipperMention = /@shipper\b/i.test(content)
-      
-      // Check if replying to an AI message
+      // Check for @pulse mention
+      const hasPulseMention = /@pulse\b/i.test(content)
       const isReplyingToAI = repliedMessage?.isAI === true
-
-      // Determine if AI should respond
-      const shouldTriggerAI = (hasShipperMention || isReplyingToAI) && activeGroup.aiEnabled
+      const shouldTriggerAI = (hasPulseMention || isReplyingToAI) && activeGroup.aiEnabled
 
       try {
-        // Send via socket for real-time delivery
-        socket.emit('group:message:send', {
-          groupId,
-          content,
-          tempId,
-          replyToId,
+        // Send message via API
+        const msgRes = await fetch(`/api/groups/${groupId}/messages`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content, replyToId, tempId }),
         })
+
+        if (!msgRes.ok) throw new Error('Failed to send message')
 
         // If AI should respond
         if (shouldTriggerAI) {
@@ -305,7 +242,7 @@ export default function GroupChatPage() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
-              replyToId: tempId, // AI replies to the user's message
+              replyToId: tempId,
               triggerContent: content,
             }),
             signal: abortControllerRef.current.signal,
@@ -338,7 +275,7 @@ export default function GroupChatPage() {
                           id: data.messageId || `ai-${Date.now()}`,
                           content: fullContent,
                           senderId: null,
-                          senderName: 'Shipper',
+                          senderName: 'Pulse',
                           senderImage: null,
                           isAI: true,
                           createdAt: new Date(),
@@ -351,14 +288,6 @@ export default function GroupChatPage() {
                         }
                         addMessage(groupId, aiMessage)
                         clearStreamingContent()
-                        
-                        // Broadcast AI message to other group members via socket
-                        if (socket) {
-                          socket.emit('group:ai:message', {
-                            groupId,
-                            message: aiMessage,
-                          })
-                        }
                       }
                     } catch {}
                   }
@@ -375,7 +304,7 @@ export default function GroupChatPage() {
         setAiTyping(false)
       }
     },
-    [session, activeGroup, groupId, socket, messages, addMessage, setAiTyping, clearStreamingContent, setStreamingContent, clearReplyingTo]
+    [session, activeGroup, groupId, messages, addMessage, setAiTyping, clearStreamingContent, setStreamingContent, clearReplyingTo]
   )
 
   const handleCreateGroup = async (data: { name: string; description?: string; memberIds: string[] }) => {
@@ -437,7 +366,7 @@ export default function GroupChatPage() {
       })
       if (!res.ok) throw new Error('Failed to add members')
       const data = await res.json()
-      data.members.forEach((m: any) => {
+      data.members.forEach((m: { id: string; name: string | null; image: string | null }) => {
         addMember({
           id: m.id,
           name: m.name,
@@ -502,7 +431,6 @@ export default function GroupChatPage() {
 
   return (
     <div className="flex h-full pb-14 md:pb-0 md:gap-4">
-      {/* Mobile sidebar toggle */}
       <div className="fixed top-16 left-2 z-50 md:hidden">
         <Button
           variant="outline"
@@ -513,7 +441,6 @@ export default function GroupChatPage() {
         </Button>
       </div>
 
-      {/* Sidebar overlay */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 md:hidden"
@@ -521,7 +448,6 @@ export default function GroupChatPage() {
         />
       )}
 
-      {/* Groups sidebar */}
       <aside
         className={cn(
           'fixed md:relative inset-y-0 left-0 z-40 w-72 bg-background border-r transform transition-transform duration-200 md:transform-none',
@@ -553,7 +479,6 @@ export default function GroupChatPage() {
         />
       </aside>
 
-      {/* Main chat area */}
       <main className="flex-1 flex flex-col min-w-0">
         {activeGroup ? (
           <>
@@ -587,7 +512,6 @@ export default function GroupChatPage() {
         )}
       </main>
 
-      {/* Modals */}
       <CreateGroupModal
         open={createModalOpen}
         onOpenChange={setCreateModalOpen}

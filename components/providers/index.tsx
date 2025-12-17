@@ -2,7 +2,7 @@
 
 import { AuthProvider } from './AuthProvider'
 import { ThemeProvider } from './ThemeProvider'
-import { SocketProvider } from './SocketProvider'
+import { PusherProvider } from './PusherProvider'
 import { QueryProvider } from './QueryProvider'
 import { Toaster } from '@/components/ui/sonner'
 
@@ -11,9 +11,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryProvider>
       <ThemeProvider>
         <AuthProvider>
-          <SocketProvider>
+          <PusherProvider>
             {children}
-          </SocketProvider>
+          </PusherProvider>
           <Toaster position="top-right" richColors />
         </AuthProvider>
       </ThemeProvider>

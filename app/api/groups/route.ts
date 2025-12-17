@@ -50,7 +50,7 @@ export async function GET() {
         ? {
             content: group.messages[0].content,
             senderName: group.messages[0].isAI
-              ? 'Shipper'
+              ? 'Pulse'
               : group.messages[0].sender?.name || 'Unknown',
             createdAt: group.messages[0].createdAt,
             isAI: group.messages[0].isAI,

@@ -1,5 +1,5 @@
 export { useAuthStore } from './useAuthStore'
-export { useSocketStore } from './useSocketStore'
+export { usePusherStore } from './usePusherStore'
 export { usePresenceStore } from './usePresenceStore'
 export { useChatStore } from './useChatStore'
 export { useAIChatStore, generateGreeting } from './useAIChatStore'

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { triggerGroupEvent } from '@/lib/pusher/server'
 
 type RouteParams = { params: Promise<{ id: string; messageId: string }> }
 
@@ -84,12 +85,19 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
             id: updatedMessage.replyTo.id,
             content: updatedMessage.replyTo.content,
             senderName: updatedMessage.replyTo.isAI
-              ? 'Shipper'
+              ? 'Pulse'
               : updatedMessage.replyTo.sender?.name || 'Unknown',
             isAI: updatedMessage.replyTo.isAI,
           }
         : null,
     }
+
+    // Broadcast edit to group
+    await triggerGroupEvent(groupId, 'message:edited', {
+      messageId,
+      content: updatedMessage.content,
+      editedAt: updatedMessage.editedAt,
+    })
 
     return NextResponse.json(formattedMessage)
   } catch {
@@ -145,6 +153,9 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
           content: '',
         },
       })
+
+      // Broadcast delete to group
+      await triggerGroupEvent(groupId, 'message:deleted', { messageId })
 
       return NextResponse.json({ success: true, type: 'forAll', messageId })
     } else {

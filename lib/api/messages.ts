@@ -28,6 +28,8 @@ export interface MessagesResponse {
 export interface SendMessageParams {
   sessionId: string
   content: string
+  tempId?: string
+  replyToId?: string
   attachments?: { url: string; type: string; name: string; size: number }[]
 }
 

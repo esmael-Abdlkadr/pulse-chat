@@ -13,7 +13,7 @@ export default function AuthLayout({
             <MessageCircle className="w-6 h-6 text-zinc-100 dark:text-zinc-900" />
           </div>
           <span className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-            Shipper Chat
+            Pulse
           </span>
         </div>
         {children}

@@ -118,15 +118,15 @@ export function resolveModel(
 }
 
 /**
- * Parse model from @shipper mention (for group chats)
+ * Parse model from @pulse mention (for group chats)
  * Examples:
- * - "@shipper" -> "gemini" (default)
- * - "@shipper:openai" or "@shipper:gpt" -> "openai"
- * - "@shipper:gemini" -> "gemini"
+ * - "@pulse" -> "gemini" (default)
+ * - "@pulse:openai" or "@pulse:gpt" -> "openai"
+ * - "@pulse:gemini" -> "gemini"
  */
 export function parseModelFromMention(text: string): ModelId {
-  const openaiPatterns = [/@shipper:openai/i, /@shipper:gpt/i, /@shipper:gpt-4o?/i]
-  const geminiPatterns = [/@shipper:gemini/i]
+  const openaiPatterns = [/@pulse:openai/i, /@pulse:gpt/i, /@pulse:gpt-4o?/i]
+  const geminiPatterns = [/@pulse:gemini/i]
   
   for (const pattern of openaiPatterns) {
     if (pattern.test(text)) {
@@ -144,16 +144,16 @@ export function parseModelFromMention(text: string): ModelId {
 }
 
 /**
- * Check if a message contains @shipper mention
+ * Check if a message contains @pulse mention
  */
-export function containsShipperMention(text: string): boolean {
-  return /@shipper/i.test(text)
+export function containsPulseMention(text: string): boolean {
+  return /@pulse/i.test(text)
 }
 
 /**
- * Clean @shipper mention from text (remove the :model part for display)
+ * Clean @pulse mention from text (remove the :model part for display)
  */
-export function cleanShipperMention(text: string): string {
-  return text.replace(/@shipper:(openai|gpt|gemini|gpt-4o?)/gi, '@shipper')
+export function cleanPulseMention(text: string): string {
+  return text.replace(/@pulse:(openai|gpt|gemini|gpt-4o?)/gi, '@pulse')
 }
 

@@ -1,13 +1,11 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useChatStore } from '@/stores/useChatStore'
-import { useSocketStore } from '@/stores/useSocketStore'
 import { messagesApi } from '@/lib/api/messages'
 import type { MessageWithStatus } from '@/types'
 
 export function useMessages(sessionId: string) {
   const { data: authSession } = useSession()
-  const { socket, isConnected } = useSocketStore()
   const {
     messages: storeMessages,
     setMessages,
@@ -101,17 +99,12 @@ export function useMessages(sessionId: string) {
 
     addMessage(sessionId, tempMessage)
 
-    if (socket && isConnected) {
-      socket.emit('message:send', { sessionId, content, tempId, replyToId })
-    } else {
-      try {
-        const data = await messagesApi.send({ sessionId, content })
-        replaceMessageByTempId(sessionId, tempId, { ...data, status: 'sent' })
-      } catch {
-        updateMessageStatus(sessionId, tempId, 'failed')
-      }
+    try {
+      await messagesApi.send({ sessionId, content, tempId, replyToId })
+    } catch {
+      updateMessageStatus(sessionId, tempId, 'failed')
     }
-  }, [sessionId, authSession, socket, isConnected, messages, addMessage, replaceMessageByTempId, updateMessageStatus])
+  }, [sessionId, authSession, messages, addMessage, updateMessageStatus])
 
   return {
     messages,

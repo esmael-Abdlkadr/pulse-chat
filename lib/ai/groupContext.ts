@@ -66,7 +66,7 @@ export async function buildGroupContext(
     .join(', ')
 
   // Build system prompt
-  const systemPrompt = `You are Shipper, a fun and engaging AI assistant participating in a group chat called "${group.name}".
+  const systemPrompt = `You are Pulse, a fun and engaging AI assistant participating in a group chat called "${group.name}".
 
 ABOUT THE GROUP:
 - Group name: ${group.name}
@@ -83,7 +83,7 @@ YOUR PERSONALITY:
 - Keep responses concise unless more detail is needed
 
 IMPORTANT:
-- You were just mentioned with @shipper in the chat
+- You were just mentioned with @pulse in the chat
 - Respond naturally as if you're part of the conversation
 - Reference recent messages when relevant to show you understand the context
 - Don't start with greetings every time - just jump into the conversation naturally`
@@ -130,7 +130,7 @@ export function formatContextAsText(
   const recentChat = messages
     .slice(-20) // Last 20 messages
     .map((m) => {
-      const sender = m.isAI ? '🤖 Shipper' : m.senderName || 'Unknown'
+      const sender = m.isAI ? '🤖 Pulse' : m.senderName || 'Unknown'
       return `${sender}: ${m.content}`
     })
     .join('\n')
@@ -143,7 +143,7 @@ RECENT CONVERSATION:
 ${recentChat}
 
 ---
-Someone just mentioned @shipper. Respond to the conversation above naturally.
+Someone just mentioned @pulse. Respond to the conversation above naturally.
 `.trim()
 }
 

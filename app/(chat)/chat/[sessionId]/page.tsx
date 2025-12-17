@@ -11,7 +11,7 @@ import { MessageInput } from '@/components/chat/MessageInput'
 import { TypingIndicator } from '@/components/chat/TypingIndicator'
 import { OnlineIndicator } from '@/components/chat/OnlineIndicator'
 import { useMessages } from '@/lib/queries'
-import { useSocketStore } from '@/stores/useSocketStore'
+import { useSessionChannel } from '@/components/providers/PusherProvider'
 import { usePresenceStore } from '@/stores/usePresenceStore'
 import { useChatStore } from '@/stores/useChatStore'
 import { getInitials } from '@/lib/utils'
@@ -23,10 +23,11 @@ interface ChatSessionPageProps {
 export default function ChatSessionPage({ params }: ChatSessionPageProps) {
   const { sessionId } = use(params)
   const { data: authSession } = useSession()
-  const { socket, isConnected } = useSocketStore()
   const { onlineUsers, getTypingUsers } = usePresenceStore()
   const { setActiveSession, markAsRead, addReaction, removeReaction } = useChatStore()
-  const lastReadRef = useRef<Set<string>>(new Set())
+
+  // Subscribe to session channel for typing and reactions
+  useSessionChannel(sessionId)
 
   const {
     messages,
@@ -41,55 +42,18 @@ export default function ChatSessionPage({ params }: ChatSessionPageProps) {
     setActiveSession(sessionId)
     markAsRead(sessionId)
 
-    if (socket && isConnected) {
-      socket.emit('session:join', { sessionId })
-    }
-
     return () => {
       setActiveSession(null)
-      if (socket && isConnected) {
-        socket.emit('session:leave', { sessionId })
-      }
     }
-  }, [sessionId, setActiveSession, markAsRead, socket, isConnected])
-
-  useEffect(() => {
-    if (!socket || !isConnected || !authSession?.user?.id) return
-
-    const unreadMessageIds = messages
-      .filter(
-        (m) =>
-          m.senderId !== authSession.user.id &&
-          m.status !== 'read' &&
-          !lastReadRef.current.has(m.id)
-      )
-      .map((m) => m.id)
-
-    if (unreadMessageIds.length > 0) {
-      socket.emit('message:read', { sessionId, messageIds: unreadMessageIds })
-      unreadMessageIds.forEach((id) => lastReadRef.current.add(id))
-    }
-  }, [messages, socket, isConnected, sessionId, authSession?.user?.id])
-
-  const handleTypingStart = () => {
-    if (socket && isConnected) {
-      socket.emit('typing:start', { sessionId })
-    }
-  }
-
-  const handleTypingStop = () => {
-    if (socket && isConnected) {
-      socket.emit('typing:stop', { sessionId })
-    }
-  }
+  }, [sessionId, setActiveSession, markAsRead])
 
   const handleSendMessage = useCallback((content: string, replyToId?: string) => {
     sendMessage(content, replyToId)
   }, [sendMessage])
 
-  const handleReact = useCallback((messageId: string, emoji: string) => {
+  const handleReact = useCallback(async (messageId: string, emoji: string) => {
     const userId = authSession?.user?.id
-    if (!socket || !isConnected || !userId) return
+    if (!userId) return
 
     const message = messages.find((m) => m.id === messageId)
     const hasOwnReaction = message?.reactions?.some(
@@ -98,12 +62,20 @@ export default function ChatSessionPage({ params }: ChatSessionPageProps) {
 
     if (hasOwnReaction) {
       removeReaction(sessionId, messageId, emoji, userId)
-      socket.emit('reaction:remove', { sessionId, messageId, emoji })
+      await fetch(`/api/chat/messages/${messageId}/reactions`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emoji }),
+      })
     } else {
       addReaction(sessionId, messageId, emoji, userId)
-      socket.emit('reaction:add', { sessionId, messageId, emoji })
+      await fetch(`/api/chat/messages/${messageId}/reactions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emoji }),
+      })
     }
-  }, [socket, isConnected, authSession, messages, sessionId, addReaction, removeReaction])
+  }, [authSession, messages, sessionId, addReaction, removeReaction])
 
   const participant = sessionData?.participant
   const isOnline = participant ? (onlineUsers[participant.id] ?? participant.isOnline) : false
@@ -162,8 +134,6 @@ export default function ChatSessionPage({ params }: ChatSessionPageProps) {
       <div className="shrink-0">
         <MessageInput
           onSend={handleSendMessage}
-          onTypingStart={handleTypingStart}
-          onTypingStop={handleTypingStop}
           disabled={!sessionData}
         />
       </div>

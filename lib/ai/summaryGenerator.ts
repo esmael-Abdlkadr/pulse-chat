@@ -70,7 +70,7 @@ export async function generateGroupSummary(
   const conversationSnippet = messages
     .slice(-30)
     .map((m) => {
-      const sender = m.isAI ? 'Shipper' : (m.sender?.name || 'Unknown')
+      const sender = m.isAI ? 'Pulse' : (m.sender?.name || 'Unknown')
       return `${sender}: ${m.content.slice(0, 100)}`
     })
     .join('\n')
