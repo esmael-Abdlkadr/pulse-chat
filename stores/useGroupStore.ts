@@ -18,6 +18,14 @@ export type ReplyTo = {
   isDeleted?: boolean
 }
 
+export type GroupReaction = {
+  id: string
+  emoji: string
+  userId: string
+  userName: string | null
+  userImage: string | null
+}
+
 export type GroupMessage = {
   id: string
   content: string
@@ -29,6 +37,7 @@ export type GroupMessage = {
   editedAt?: Date | null
   isDeleted?: boolean
   replyTo?: ReplyTo | null
+  reactions?: GroupReaction[]
 }
 
 export type Group = {
@@ -81,6 +90,8 @@ type GroupActions = {
   editMessage: (groupId: string, messageId: string, content: string) => void
   deleteMessage: (groupId: string, messageId: string) => void
   hideMessage: (groupId: string, messageId: string) => void
+  addReaction: (groupId: string, messageId: string, reaction: GroupReaction) => void
+  removeReaction: (groupId: string, messageId: string, emoji: string, userId: string) => void
   setLoading: (loading: boolean) => void
   setLoadingMessages: (loading: boolean) => void
   setStreamingContent: (content: string) => void
@@ -193,6 +204,38 @@ export const useGroupStore = create<GroupState & GroupActions>((set, get) => ({
       messages: {
         ...state.messages,
         [groupId]: (state.messages[groupId] || []).filter((m) => m.id !== messageId),
+      },
+    })),
+
+  addReaction: (groupId, messageId, reaction) =>
+    set((state) => ({
+      messages: {
+        ...state.messages,
+        [groupId]: (state.messages[groupId] || []).map((m) =>
+          m.id === messageId
+            ? {
+                ...m,
+                reactions: [...(m.reactions || []), reaction],
+              }
+            : m
+        ),
+      },
+    })),
+
+  removeReaction: (groupId, messageId, emoji, userId) =>
+    set((state) => ({
+      messages: {
+        ...state.messages,
+        [groupId]: (state.messages[groupId] || []).map((m) =>
+          m.id === messageId
+            ? {
+                ...m,
+                reactions: (m.reactions || []).filter(
+                  (r) => !(r.emoji === emoji && r.userId === userId)
+                ),
+              }
+            : m
+        ),
       },
     })),
 

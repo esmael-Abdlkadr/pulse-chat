@@ -1,20 +1,13 @@
 'use client'
 
-import { memo, useState, useRef, useCallback, useMemo, TouchEvent, MouseEvent } from 'react'
+import { memo, useState, useRef, useMemo, useEffect, useLayoutEffect, TouchEvent, MouseEvent } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import { Bot, Crown, Reply, Copy, Pencil, Trash2, Ban, MoreVertical } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
-import { ReplyTo } from '@/stores/useGroupStore'
+import { ReplyTo, GroupReaction } from '@/stores/useGroupStore'
 import { toast } from 'sonner'
 
 interface GroupMessageProps {
@@ -31,14 +24,35 @@ interface GroupMessageProps {
   isDeleted?: boolean
   isStreaming?: boolean
   replyTo?: ReplyTo | null
+  reactions?: GroupReaction[]
+  currentUserId?: string
   onReply?: () => void
   onEdit?: () => void
   onDeleteForMe?: () => void
   onDeleteForAll?: () => void
+  onReact?: (emoji: string) => void
 }
 
 const SWIPE_THRESHOLD = 60
 const LONG_PRESS_DURATION = 500
+
+function aggregateReactions(reactions: GroupReaction[], currentUserId?: string) {
+  const map = new Map<string, { count: number; hasOwn: boolean }>()
+  
+  reactions.forEach((r) => {
+    const existing = map.get(r.emoji) || { count: 0, hasOwn: false }
+    map.set(r.emoji, {
+      count: existing.count + 1,
+      hasOwn: existing.hasOwn || r.userId === currentUserId,
+    })
+  })
+
+  return Array.from(map.entries()).map(([emoji, data]) => ({
+    emoji,
+    count: data.count,
+    hasOwn: data.hasOwn,
+  }))
+}
 
 export const GroupMessage = memo(function GroupMessage({
   content,
@@ -53,10 +67,13 @@ export const GroupMessage = memo(function GroupMessage({
   isDeleted,
   isStreaming,
   replyTo,
+  reactions = [],
+  currentUserId,
   onReply,
   onEdit,
   onDeleteForMe,
   onDeleteForAll,
+  onReact,
 }: GroupMessageProps) {
   const displayName = isAI ? 'Pulse' : senderName || 'Unknown'
   const [swipeOffset, setSwipeOffset] = useState(0)
@@ -67,6 +84,58 @@ export const GroupMessage = memo(function GroupMessage({
   const isSwiping = useRef(false)
   const longPressTimer = useRef<NodeJS.Timeout | null>(null)
   const touchStartPos = useRef({ x: 0, y: 0 })
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  // Handle click outside to close menu
+  useEffect(() => {
+    const handleClickOutside = (e: globalThis.MouseEvent | globalThis.TouchEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false)
+      }
+    }
+
+    if (menuOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('touchstart', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('touchstart', handleClickOutside)
+    }
+  }, [menuOpen])
+
+  // Adjust menu position to stay within viewport (useLayoutEffect to avoid flash)
+  useLayoutEffect(() => {
+    if (menuOpen && menuRef.current) {
+      const menu = menuRef.current
+      const rect = menu.getBoundingClientRect()
+      const padding = 8
+      
+      let x = menuPosition.x
+      let y = menuPosition.y
+      
+      // Adjust horizontal position
+      if (x + rect.width > window.innerWidth - padding) {
+        x = window.innerWidth - rect.width - padding
+      }
+      if (x < padding) {
+        x = padding
+      }
+      
+      // Adjust vertical position
+      if (y + rect.height > window.innerHeight - padding) {
+        y = window.innerHeight - rect.height - padding
+      }
+      if (y < padding) {
+        y = padding
+      }
+      
+      // Directly update the DOM element style (no re-render needed)
+      menu.style.left = `${x}px`
+      menu.style.top = `${y}px`
+    }
+  }, [menuOpen, menuPosition])
 
   const canModify = useMemo(() => {
     if (isAI || !isOwn) return false
@@ -74,15 +143,15 @@ export const GroupMessage = memo(function GroupMessage({
     return timeSinceCreation < 48 * 60 * 60 * 1000
   }, [isAI, isOwn, createdAt])
 
-  const handleCopy = useCallback(() => {
+  const handleCopy = () => {
     if (content) {
       navigator.clipboard.writeText(content)
       toast.success('Copied to clipboard')
     }
     setMenuOpen(false)
-  }, [content])
+  }
 
-  const handleTouchStart = useCallback((e: TouchEvent) => {
+  const handleTouchStart = (e: TouchEvent) => {
     touchStartX.current = e.touches[0].clientX
     touchCurrentX.current = e.touches[0].clientX
     touchStartPos.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
@@ -94,9 +163,9 @@ export const GroupMessage = memo(function GroupMessage({
         setMenuOpen(true)
       }
     }, LONG_PRESS_DURATION)
-  }, [])
+  }
 
-  const handleTouchMove = useCallback((e: TouchEvent) => {
+  const handleTouchMove = (e: TouchEvent) => {
     const moveX = Math.abs(e.touches[0].clientX - touchStartPos.current.x)
     const moveY = Math.abs(e.touches[0].clientY - touchStartPos.current.y)
     if (moveX > 10 || moveY > 10) {
@@ -119,9 +188,9 @@ export const GroupMessage = memo(function GroupMessage({
       const cappedDiff = Math.sign(allowedDiff) * Math.min(absDiff, SWIPE_THRESHOLD + 20)
       setSwipeOffset(cappedDiff)
     }
-  }, [isOwn, onReply])
+  }
 
-  const handleTouchEnd = useCallback(() => {
+  const handleTouchEnd = () => {
     if (longPressTimer.current) {
       clearTimeout(longPressTimer.current)
       longPressTimer.current = null
@@ -132,13 +201,13 @@ export const GroupMessage = memo(function GroupMessage({
     }
     setSwipeOffset(0)
     isSwiping.current = false
-  }, [swipeOffset, onReply])
+  }
 
-  const handleContextMenu = useCallback((e: MouseEvent) => {
+  const handleContextMenu = (e: MouseEvent) => {
     e.preventDefault()
     setMenuPosition({ x: e.clientX, y: e.clientY })
     setMenuOpen(true)
-  }, [])
+  }
 
   const showReplyIndicator = Math.abs(swipeOffset) >= SWIPE_THRESHOLD
 
@@ -194,7 +263,6 @@ export const GroupMessage = memo(function GroupMessage({
   return (
     <div
       className={cn('relative group', isOwn && 'flex justify-end')}
-      onContextMenu={handleContextMenu}
     >
       {swipeOffset !== 0 && (
         <div
@@ -231,32 +299,17 @@ export const GroupMessage = memo(function GroupMessage({
                 <Reply className="h-4 w-4" />
               </Button>
             )}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full">
-                  <MoreVertical className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                <DropdownMenuItem onClick={handleCopy}>
-                  <Copy className="h-4 w-4 mr-2" />
-                  Copy
-                </DropdownMenuItem>
-                {onReply && (
-                  <DropdownMenuItem onClick={onReply}>
-                    <Reply className="h-4 w-4 mr-2" />
-                    Reply
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuSeparator />
-                {onDeleteForMe && (
-                  <DropdownMenuItem onClick={onDeleteForMe} className="text-destructive">
-                    <Trash2 className="h-4 w-4 mr-2" />
-                    Delete for me
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="h-7 w-7 rounded-full"
+              onClick={(e) => {
+                setMenuPosition({ x: e.clientX, y: e.clientY - 50 })
+                setMenuOpen(true)
+              }}
+            >
+              <MoreVertical className="h-4 w-4" />
+            </Button>
           </div>
         )}
 
@@ -302,13 +355,14 @@ export const GroupMessage = memo(function GroupMessage({
 
           <div
             className={cn(
-              'rounded-2xl px-4 py-2 text-sm',
+              'rounded-2xl px-4 py-2 text-sm cursor-pointer select-text',
               isOwn
                 ? 'bg-primary text-primary-foreground rounded-tr-sm'
                 : isAI
                 ? 'bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/50 dark:to-purple-950/50 border border-blue-200 dark:border-blue-800 rounded-tl-sm'
                 : 'bg-muted rounded-tl-sm'
             )}
+            onContextMenu={handleContextMenu}
           >
             {replyTo && (
               <div className={cn(
@@ -340,6 +394,27 @@ export const GroupMessage = memo(function GroupMessage({
               <span className="inline-block w-2 h-4 bg-current animate-pulse ml-1" />
             )}
           </div>
+
+          {/* Reactions Display */}
+          {reactions.length > 0 && (
+            <div className="flex flex-wrap gap-1 mt-1">
+              {aggregateReactions(reactions, currentUserId).map((r) => (
+                <button
+                  key={r.emoji}
+                  onClick={() => onReact?.(r.emoji)}
+                  className={cn(
+                    'flex items-center gap-1 px-2 py-0.5 rounded-full text-xs border transition-all',
+                    r.hasOwn
+                      ? 'bg-primary/10 border-primary/30'
+                      : 'bg-muted border-transparent hover:border-border'
+                  )}
+                >
+                  <span>{r.emoji}</span>
+                  <span className="text-muted-foreground">{r.count}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {isOwn && (
@@ -353,44 +428,17 @@ export const GroupMessage = memo(function GroupMessage({
 
         {isOwn && (
           <div className="hidden md:flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity -mr-2 ml-1">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full">
-                  <MoreVertical className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={handleCopy}>
-                  <Copy className="h-4 w-4 mr-2" />
-                  Copy
-                </DropdownMenuItem>
-                {onReply && (
-                  <DropdownMenuItem onClick={onReply}>
-                    <Reply className="h-4 w-4 mr-2" />
-                    Reply
-                  </DropdownMenuItem>
-                )}
-                {canModify && onEdit && (
-                  <DropdownMenuItem onClick={onEdit}>
-                    <Pencil className="h-4 w-4 mr-2" />
-                    Edit
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuSeparator />
-                {onDeleteForMe && (
-                  <DropdownMenuItem onClick={onDeleteForMe}>
-                    <Trash2 className="h-4 w-4 mr-2" />
-                    Delete for me
-                  </DropdownMenuItem>
-                )}
-                {canModify && onDeleteForAll && (
-                  <DropdownMenuItem onClick={onDeleteForAll} className="text-destructive">
-                    <Trash2 className="h-4 w-4 mr-2" />
-                    Delete for everyone
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="h-7 w-7 rounded-full"
+              onClick={(e) => {
+                setMenuPosition({ x: e.clientX - 150, y: e.clientY })
+                setMenuOpen(true)
+              }}
+            >
+              <MoreVertical className="h-4 w-4" />
+            </Button>
             {onReply && (
               <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={onReply}>
                 <Reply className="h-4 w-4" />
@@ -400,45 +448,82 @@ export const GroupMessage = memo(function GroupMessage({
         )}
       </div>
 
-      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
-        <DropdownMenuTrigger asChild>
-          <span className="sr-only">Open menu</span>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          className="w-48"
-          style={{ position: 'fixed', left: menuPosition.x, top: menuPosition.y }}
+      {menuOpen && (
+        <div
+          ref={menuRef}
+          className="fixed z-50 bg-background border rounded-xl shadow-lg p-2 min-w-[180px]"
+          style={{ 
+            left: menuPosition.x, 
+            top: menuPosition.y,
+            maxHeight: 'calc(100vh - 16px)',
+            overflowY: 'auto'
+          }}
         >
-          <DropdownMenuItem onClick={handleCopy}>
-            <Copy className="h-4 w-4 mr-2" />
-            Copy
-          </DropdownMenuItem>
-          {onReply && (
-            <DropdownMenuItem onClick={() => { onReply(); setMenuOpen(false); }}>
-              <Reply className="h-4 w-4 mr-2" />
-              Reply
-            </DropdownMenuItem>
-          )}
-          {isOwn && canModify && onEdit && (
-            <DropdownMenuItem onClick={() => { onEdit(); setMenuOpen(false); }}>
-              <Pencil className="h-4 w-4 mr-2" />
-              Edit
-            </DropdownMenuItem>
-          )}
-          <DropdownMenuSeparator />
-          {onDeleteForMe && (
-            <DropdownMenuItem onClick={() => { onDeleteForMe(); setMenuOpen(false); }}>
-              <Trash2 className="h-4 w-4 mr-2" />
-              Delete for me
-            </DropdownMenuItem>
-          )}
-          {isOwn && canModify && onDeleteForAll && (
-            <DropdownMenuItem onClick={() => { onDeleteForAll(); setMenuOpen(false); }} className="text-destructive">
-              <Trash2 className="h-4 w-4 mr-2" />
-              Delete for everyone
-            </DropdownMenuItem>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
+          {/* Quick Reactions Row */}
+          <div className="flex items-center gap-1 pb-2 mb-2 border-b">
+            {['👍', '❤️', '😂', '😮', '😢', '🙏'].map((emoji) => (
+              <button
+                key={emoji}
+                onClick={() => {
+                  onReact?.(emoji)
+                  setMenuOpen(false)
+                }}
+                className="p-1.5 rounded-full hover:bg-muted text-lg hover:scale-125 transition-all"
+              >
+                {emoji}
+              </button>
+            ))}
+          </div>
+          
+          {/* Action Buttons */}
+          <div className="space-y-1">
+            <button
+              onClick={handleCopy}
+              className="flex items-center gap-2 w-full px-3 py-2 text-sm rounded-lg hover:bg-muted transition-colors"
+            >
+              <Copy className="h-4 w-4" />
+              Copy
+            </button>
+            {onReply && (
+              <button
+                onClick={() => { onReply(); setMenuOpen(false); }}
+                className="flex items-center gap-2 w-full px-3 py-2 text-sm rounded-lg hover:bg-muted transition-colors"
+              >
+                <Reply className="h-4 w-4" />
+                Reply
+              </button>
+            )}
+            {isOwn && canModify && onEdit && (
+              <button
+                onClick={() => { onEdit(); setMenuOpen(false); }}
+                className="flex items-center gap-2 w-full px-3 py-2 text-sm rounded-lg hover:bg-muted transition-colors"
+              >
+                <Pencil className="h-4 w-4" />
+                Edit
+              </button>
+            )}
+            <div className="border-t my-1" />
+            {onDeleteForMe && (
+              <button
+                onClick={() => { onDeleteForMe(); setMenuOpen(false); }}
+                className="flex items-center gap-2 w-full px-3 py-2 text-sm rounded-lg hover:bg-muted transition-colors"
+              >
+                <Trash2 className="h-4 w-4" />
+                Delete for me
+              </button>
+            )}
+            {isOwn && canModify && onDeleteForAll && (
+              <button
+                onClick={() => { onDeleteForAll(); setMenuOpen(false); }}
+                className="flex items-center gap-2 w-full px-3 py-2 text-sm rounded-lg hover:bg-destructive/10 text-destructive transition-colors"
+              >
+                <Trash2 className="h-4 w-4" />
+                Delete for everyone
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 })

@@ -79,6 +79,11 @@ export type GroupMember = $Result.DefaultSelection<Prisma.$GroupMemberPayload>
  */
 export type GroupMessage = $Result.DefaultSelection<Prisma.$GroupMessagePayload>
 /**
+ * Model GroupMessageReaction
+ * 
+ */
+export type GroupMessageReaction = $Result.DefaultSelection<Prisma.$GroupMessageReactionPayload>
+/**
  * Model GroupTask
  * 
  */
@@ -335,6 +340,16 @@ export class PrismaClient<
     * ```
     */
   get groupMessage(): Prisma.GroupMessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.groupMessageReaction`: Exposes CRUD operations for the **GroupMessageReaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GroupMessageReactions
+    * const groupMessageReactions = await prisma.groupMessageReaction.findMany()
+    * ```
+    */
+  get groupMessageReaction(): Prisma.GroupMessageReactionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.groupTask`: Exposes CRUD operations for the **GroupTask** model.
@@ -802,6 +817,7 @@ export namespace Prisma {
     Group: 'Group',
     GroupMember: 'GroupMember',
     GroupMessage: 'GroupMessage',
+    GroupMessageReaction: 'GroupMessageReaction',
     GroupTask: 'GroupTask',
     TaskReminder: 'TaskReminder'
   };
@@ -819,7 +835,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userAIProfile" | "account" | "verificationToken" | "chatSession" | "message" | "attachment" | "reaction" | "aIConversation" | "aIMessage" | "group" | "groupMember" | "groupMessage" | "groupTask" | "taskReminder"
+      modelProps: "user" | "userAIProfile" | "account" | "verificationToken" | "chatSession" | "message" | "attachment" | "reaction" | "aIConversation" | "aIMessage" | "group" | "groupMember" | "groupMessage" | "groupMessageReaction" | "groupTask" | "taskReminder"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1785,6 +1801,80 @@ export namespace Prisma {
           }
         }
       }
+      GroupMessageReaction: {
+        payload: Prisma.$GroupMessageReactionPayload<ExtArgs>
+        fields: Prisma.GroupMessageReactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GroupMessageReactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GroupMessageReactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>
+          }
+          findFirst: {
+            args: Prisma.GroupMessageReactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GroupMessageReactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>
+          }
+          findMany: {
+            args: Prisma.GroupMessageReactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>[]
+          }
+          create: {
+            args: Prisma.GroupMessageReactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>
+          }
+          createMany: {
+            args: Prisma.GroupMessageReactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GroupMessageReactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>[]
+          }
+          delete: {
+            args: Prisma.GroupMessageReactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>
+          }
+          update: {
+            args: Prisma.GroupMessageReactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.GroupMessageReactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GroupMessageReactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.GroupMessageReactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.GroupMessageReactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GroupMessageReactionPayload>
+          }
+          aggregate: {
+            args: Prisma.GroupMessageReactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGroupMessageReaction>
+          }
+          groupBy: {
+            args: Prisma.GroupMessageReactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GroupMessageReactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GroupMessageReactionCountArgs<ExtArgs>
+            result: $Utils.Optional<GroupMessageReactionCountAggregateOutputType> | number
+          }
+        }
+      }
       GroupTask: {
         payload: Prisma.$GroupTaskPayload<ExtArgs>
         fields: Prisma.GroupTaskFieldRefs
@@ -2054,6 +2144,7 @@ export namespace Prisma {
     group?: GroupOmit
     groupMember?: GroupMemberOmit
     groupMessage?: GroupMessageOmit
+    groupMessageReaction?: GroupMessageReactionOmit
     groupTask?: GroupTaskOmit
     taskReminder?: TaskReminderOmit
   }
@@ -2141,6 +2232,7 @@ export namespace Prisma {
     accounts: number
     aiConversations: number
     reactions: number
+    groupMessageReactions: number
     createdGroups: number
     groupMembers: number
     groupMessages: number
@@ -2154,6 +2246,7 @@ export namespace Prisma {
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs
     aiConversations?: boolean | UserCountOutputTypeCountAiConversationsArgs
     reactions?: boolean | UserCountOutputTypeCountReactionsArgs
+    groupMessageReactions?: boolean | UserCountOutputTypeCountGroupMessageReactionsArgs
     createdGroups?: boolean | UserCountOutputTypeCountCreatedGroupsArgs
     groupMembers?: boolean | UserCountOutputTypeCountGroupMembersArgs
     groupMessages?: boolean | UserCountOutputTypeCountGroupMessagesArgs
@@ -2205,6 +2298,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ReactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountGroupMessageReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GroupMessageReactionWhereInput
   }
 
   /**
@@ -2418,10 +2518,12 @@ export namespace Prisma {
 
   export type GroupMessageCountOutputType = {
     replies: number
+    reactions: number
   }
 
   export type GroupMessageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     replies?: boolean | GroupMessageCountOutputTypeCountRepliesArgs
+    reactions?: boolean | GroupMessageCountOutputTypeCountReactionsArgs
   }
 
   // Custom InputTypes
@@ -2440,6 +2542,13 @@ export namespace Prisma {
    */
   export type GroupMessageCountOutputTypeCountRepliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: GroupMessageWhereInput
+  }
+
+  /**
+   * GroupMessageCountOutputType without action
+   */
+  export type GroupMessageCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GroupMessageReactionWhereInput
   }
 
 
@@ -2695,6 +2804,7 @@ export namespace Prisma {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     aiConversations?: boolean | User$aiConversationsArgs<ExtArgs>
     reactions?: boolean | User$reactionsArgs<ExtArgs>
+    groupMessageReactions?: boolean | User$groupMessageReactionsArgs<ExtArgs>
     aiProfile?: boolean | User$aiProfileArgs<ExtArgs>
     createdGroups?: boolean | User$createdGroupsArgs<ExtArgs>
     groupMembers?: boolean | User$groupMembersArgs<ExtArgs>
@@ -2753,6 +2863,7 @@ export namespace Prisma {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     aiConversations?: boolean | User$aiConversationsArgs<ExtArgs>
     reactions?: boolean | User$reactionsArgs<ExtArgs>
+    groupMessageReactions?: boolean | User$groupMessageReactionsArgs<ExtArgs>
     aiProfile?: boolean | User$aiProfileArgs<ExtArgs>
     createdGroups?: boolean | User$createdGroupsArgs<ExtArgs>
     groupMembers?: boolean | User$groupMembersArgs<ExtArgs>
@@ -2772,6 +2883,7 @@ export namespace Prisma {
       accounts: Prisma.$AccountPayload<ExtArgs>[]
       aiConversations: Prisma.$AIConversationPayload<ExtArgs>[]
       reactions: Prisma.$ReactionPayload<ExtArgs>[]
+      groupMessageReactions: Prisma.$GroupMessageReactionPayload<ExtArgs>[]
       aiProfile: Prisma.$UserAIProfilePayload<ExtArgs> | null
       createdGroups: Prisma.$GroupPayload<ExtArgs>[]
       groupMembers: Prisma.$GroupMemberPayload<ExtArgs>[]
@@ -3190,6 +3302,7 @@ export namespace Prisma {
     accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     aiConversations<T extends User$aiConversationsArgs<ExtArgs> = {}>(args?: Subset<T, User$aiConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AIConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reactions<T extends User$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    groupMessageReactions<T extends User$groupMessageReactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$groupMessageReactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     aiProfile<T extends User$aiProfileArgs<ExtArgs> = {}>(args?: Subset<T, User$aiProfileArgs<ExtArgs>>): Prisma__UserAIProfileClient<$Result.GetResult<Prisma.$UserAIProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdGroups<T extends User$createdGroupsArgs<ExtArgs> = {}>(args?: Subset<T, User$createdGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     groupMembers<T extends User$groupMembersArgs<ExtArgs> = {}>(args?: Subset<T, User$groupMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3741,6 +3854,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ReactionScalarFieldEnum | ReactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.groupMessageReactions
+   */
+  export type User$groupMessageReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    where?: GroupMessageReactionWhereInput
+    orderBy?: GroupMessageReactionOrderByWithRelationInput | GroupMessageReactionOrderByWithRelationInput[]
+    cursor?: GroupMessageReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GroupMessageReactionScalarFieldEnum | GroupMessageReactionScalarFieldEnum[]
   }
 
   /**
@@ -16411,6 +16548,7 @@ export namespace Prisma {
     replies?: boolean | GroupMessage$repliesArgs<ExtArgs>
     group?: boolean | GroupDefaultArgs<ExtArgs>
     sender?: boolean | GroupMessage$senderArgs<ExtArgs>
+    reactions?: boolean | GroupMessage$reactionsArgs<ExtArgs>
     _count?: boolean | GroupMessageCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["groupMessage"]>
 
@@ -16468,6 +16606,7 @@ export namespace Prisma {
     replies?: boolean | GroupMessage$repliesArgs<ExtArgs>
     group?: boolean | GroupDefaultArgs<ExtArgs>
     sender?: boolean | GroupMessage$senderArgs<ExtArgs>
+    reactions?: boolean | GroupMessage$reactionsArgs<ExtArgs>
     _count?: boolean | GroupMessageCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type GroupMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16488,6 +16627,7 @@ export namespace Prisma {
       replies: Prisma.$GroupMessagePayload<ExtArgs>[]
       group: Prisma.$GroupPayload<ExtArgs>
       sender: Prisma.$UserPayload<ExtArgs> | null
+      reactions: Prisma.$GroupMessageReactionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16899,6 +17039,7 @@ export namespace Prisma {
     replies<T extends GroupMessage$repliesArgs<ExtArgs> = {}>(args?: Subset<T, GroupMessage$repliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     group<T extends GroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupDefaultArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     sender<T extends GroupMessage$senderArgs<ExtArgs> = {}>(args?: Subset<T, GroupMessage$senderArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    reactions<T extends GroupMessage$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, GroupMessage$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17397,6 +17538,30 @@ export namespace Prisma {
   }
 
   /**
+   * GroupMessage.reactions
+   */
+  export type GroupMessage$reactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    where?: GroupMessageReactionWhereInput
+    orderBy?: GroupMessageReactionOrderByWithRelationInput | GroupMessageReactionOrderByWithRelationInput[]
+    cursor?: GroupMessageReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GroupMessageReactionScalarFieldEnum | GroupMessageReactionScalarFieldEnum[]
+  }
+
+  /**
    * GroupMessage without action
    */
   export type GroupMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17412,6 +17577,1072 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: GroupMessageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model GroupMessageReaction
+   */
+
+  export type AggregateGroupMessageReaction = {
+    _count: GroupMessageReactionCountAggregateOutputType | null
+    _min: GroupMessageReactionMinAggregateOutputType | null
+    _max: GroupMessageReactionMaxAggregateOutputType | null
+  }
+
+  export type GroupMessageReactionMinAggregateOutputType = {
+    id: string | null
+    emoji: string | null
+    userId: string | null
+    messageId: string | null
+    createdAt: Date | null
+  }
+
+  export type GroupMessageReactionMaxAggregateOutputType = {
+    id: string | null
+    emoji: string | null
+    userId: string | null
+    messageId: string | null
+    createdAt: Date | null
+  }
+
+  export type GroupMessageReactionCountAggregateOutputType = {
+    id: number
+    emoji: number
+    userId: number
+    messageId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type GroupMessageReactionMinAggregateInputType = {
+    id?: true
+    emoji?: true
+    userId?: true
+    messageId?: true
+    createdAt?: true
+  }
+
+  export type GroupMessageReactionMaxAggregateInputType = {
+    id?: true
+    emoji?: true
+    userId?: true
+    messageId?: true
+    createdAt?: true
+  }
+
+  export type GroupMessageReactionCountAggregateInputType = {
+    id?: true
+    emoji?: true
+    userId?: true
+    messageId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type GroupMessageReactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GroupMessageReaction to aggregate.
+     */
+    where?: GroupMessageReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GroupMessageReactions to fetch.
+     */
+    orderBy?: GroupMessageReactionOrderByWithRelationInput | GroupMessageReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GroupMessageReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GroupMessageReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GroupMessageReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GroupMessageReactions
+    **/
+    _count?: true | GroupMessageReactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GroupMessageReactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GroupMessageReactionMaxAggregateInputType
+  }
+
+  export type GetGroupMessageReactionAggregateType<T extends GroupMessageReactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateGroupMessageReaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGroupMessageReaction[P]>
+      : GetScalarType<T[P], AggregateGroupMessageReaction[P]>
+  }
+
+
+
+
+  export type GroupMessageReactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GroupMessageReactionWhereInput
+    orderBy?: GroupMessageReactionOrderByWithAggregationInput | GroupMessageReactionOrderByWithAggregationInput[]
+    by: GroupMessageReactionScalarFieldEnum[] | GroupMessageReactionScalarFieldEnum
+    having?: GroupMessageReactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GroupMessageReactionCountAggregateInputType | true
+    _min?: GroupMessageReactionMinAggregateInputType
+    _max?: GroupMessageReactionMaxAggregateInputType
+  }
+
+  export type GroupMessageReactionGroupByOutputType = {
+    id: string
+    emoji: string
+    userId: string
+    messageId: string
+    createdAt: Date
+    _count: GroupMessageReactionCountAggregateOutputType | null
+    _min: GroupMessageReactionMinAggregateOutputType | null
+    _max: GroupMessageReactionMaxAggregateOutputType | null
+  }
+
+  type GetGroupMessageReactionGroupByPayload<T extends GroupMessageReactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GroupMessageReactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GroupMessageReactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GroupMessageReactionGroupByOutputType[P]>
+            : GetScalarType<T[P], GroupMessageReactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GroupMessageReactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    emoji?: boolean
+    userId?: boolean
+    messageId?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    message?: boolean | GroupMessageDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["groupMessageReaction"]>
+
+  export type GroupMessageReactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    emoji?: boolean
+    userId?: boolean
+    messageId?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    message?: boolean | GroupMessageDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["groupMessageReaction"]>
+
+  export type GroupMessageReactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    emoji?: boolean
+    userId?: boolean
+    messageId?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    message?: boolean | GroupMessageDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["groupMessageReaction"]>
+
+  export type GroupMessageReactionSelectScalar = {
+    id?: boolean
+    emoji?: boolean
+    userId?: boolean
+    messageId?: boolean
+    createdAt?: boolean
+  }
+
+  export type GroupMessageReactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emoji" | "userId" | "messageId" | "createdAt", ExtArgs["result"]["groupMessageReaction"]>
+  export type GroupMessageReactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    message?: boolean | GroupMessageDefaultArgs<ExtArgs>
+  }
+  export type GroupMessageReactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    message?: boolean | GroupMessageDefaultArgs<ExtArgs>
+  }
+  export type GroupMessageReactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    message?: boolean | GroupMessageDefaultArgs<ExtArgs>
+  }
+
+  export type $GroupMessageReactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GroupMessageReaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      message: Prisma.$GroupMessagePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      emoji: string
+      userId: string
+      messageId: string
+      createdAt: Date
+    }, ExtArgs["result"]["groupMessageReaction"]>
+    composites: {}
+  }
+
+  type GroupMessageReactionGetPayload<S extends boolean | null | undefined | GroupMessageReactionDefaultArgs> = $Result.GetResult<Prisma.$GroupMessageReactionPayload, S>
+
+  type GroupMessageReactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GroupMessageReactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GroupMessageReactionCountAggregateInputType | true
+    }
+
+  export interface GroupMessageReactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GroupMessageReaction'], meta: { name: 'GroupMessageReaction' } }
+    /**
+     * Find zero or one GroupMessageReaction that matches the filter.
+     * @param {GroupMessageReactionFindUniqueArgs} args - Arguments to find a GroupMessageReaction
+     * @example
+     * // Get one GroupMessageReaction
+     * const groupMessageReaction = await prisma.groupMessageReaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GroupMessageReactionFindUniqueArgs>(args: SelectSubset<T, GroupMessageReactionFindUniqueArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one GroupMessageReaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {GroupMessageReactionFindUniqueOrThrowArgs} args - Arguments to find a GroupMessageReaction
+     * @example
+     * // Get one GroupMessageReaction
+     * const groupMessageReaction = await prisma.groupMessageReaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GroupMessageReactionFindUniqueOrThrowArgs>(args: SelectSubset<T, GroupMessageReactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GroupMessageReaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GroupMessageReactionFindFirstArgs} args - Arguments to find a GroupMessageReaction
+     * @example
+     * // Get one GroupMessageReaction
+     * const groupMessageReaction = await prisma.groupMessageReaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GroupMessageReactionFindFirstArgs>(args?: SelectSubset<T, GroupMessageReactionFindFirstArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GroupMessageReaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GroupMessageReactionFindFirstOrThrowArgs} args - Arguments to find a GroupMessageReaction
+     * @example
+     * // Get one GroupMessageReaction
+     * const groupMessageReaction = await prisma.groupMessageReaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GroupMessageReactionFindFirstOrThrowArgs>(args?: SelectSubset<T, GroupMessageReactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more GroupMessageReactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GroupMessageReactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GroupMessageReactions
+     * const groupMessageReactions = await prisma.groupMessageReaction.findMany()
+     * 
+     * // Get first 10 GroupMessageReactions
+     * const groupMessageReactions = await prisma.groupMessageReaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const groupMessageReactionWithIdOnly = await prisma.groupMessageReaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GroupMessageReactionFindManyArgs>(args?: SelectSubset<T, GroupMessageReactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a GroupMessageReaction.
+     * @param {GroupMessageReactionCreateArgs} args - Arguments to create a GroupMessageReaction.
+     * @example
+     * // Create one GroupMessageReaction
+     * const GroupMessageReaction = await prisma.groupMessageReaction.create({
+     *   data: {
+     *     // ... data to create a GroupMessageReaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends GroupMessageReactionCreateArgs>(args: SelectSubset<T, GroupMessageReactionCreateArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many GroupMessageReactions.
+     * @param {GroupMessageReactionCreateManyArgs} args - Arguments to create many GroupMessageReactions.
+     * @example
+     * // Create many GroupMessageReactions
+     * const groupMessageReaction = await prisma.groupMessageReaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GroupMessageReactionCreateManyArgs>(args?: SelectSubset<T, GroupMessageReactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GroupMessageReactions and returns the data saved in the database.
+     * @param {GroupMessageReactionCreateManyAndReturnArgs} args - Arguments to create many GroupMessageReactions.
+     * @example
+     * // Create many GroupMessageReactions
+     * const groupMessageReaction = await prisma.groupMessageReaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GroupMessageReactions and only return the `id`
+     * const groupMessageReactionWithIdOnly = await prisma.groupMessageReaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GroupMessageReactionCreateManyAndReturnArgs>(args?: SelectSubset<T, GroupMessageReactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a GroupMessageReaction.
+     * @param {GroupMessageReactionDeleteArgs} args - Arguments to delete one GroupMessageReaction.
+     * @example
+     * // Delete one GroupMessageReaction
+     * const GroupMessageReaction = await prisma.groupMessageReaction.delete({
+     *   where: {
+     *     // ... filter to delete one GroupMessageReaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GroupMessageReactionDeleteArgs>(args: SelectSubset<T, GroupMessageReactionDeleteArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one GroupMessageReaction.
+     * @param {GroupMessageReactionUpdateArgs} args - Arguments to update one GroupMessageReaction.
+     * @example
+     * // Update one GroupMessageReaction
+     * const groupMessageReaction = await prisma.groupMessageReaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GroupMessageReactionUpdateArgs>(args: SelectSubset<T, GroupMessageReactionUpdateArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more GroupMessageReactions.
+     * @param {GroupMessageReactionDeleteManyArgs} args - Arguments to filter GroupMessageReactions to delete.
+     * @example
+     * // Delete a few GroupMessageReactions
+     * const { count } = await prisma.groupMessageReaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GroupMessageReactionDeleteManyArgs>(args?: SelectSubset<T, GroupMessageReactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GroupMessageReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GroupMessageReactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GroupMessageReactions
+     * const groupMessageReaction = await prisma.groupMessageReaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GroupMessageReactionUpdateManyArgs>(args: SelectSubset<T, GroupMessageReactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GroupMessageReactions and returns the data updated in the database.
+     * @param {GroupMessageReactionUpdateManyAndReturnArgs} args - Arguments to update many GroupMessageReactions.
+     * @example
+     * // Update many GroupMessageReactions
+     * const groupMessageReaction = await prisma.groupMessageReaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more GroupMessageReactions and only return the `id`
+     * const groupMessageReactionWithIdOnly = await prisma.groupMessageReaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends GroupMessageReactionUpdateManyAndReturnArgs>(args: SelectSubset<T, GroupMessageReactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one GroupMessageReaction.
+     * @param {GroupMessageReactionUpsertArgs} args - Arguments to update or create a GroupMessageReaction.
+     * @example
+     * // Update or create a GroupMessageReaction
+     * const groupMessageReaction = await prisma.groupMessageReaction.upsert({
+     *   create: {
+     *     // ... data to create a GroupMessageReaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GroupMessageReaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GroupMessageReactionUpsertArgs>(args: SelectSubset<T, GroupMessageReactionUpsertArgs<ExtArgs>>): Prisma__GroupMessageReactionClient<$Result.GetResult<Prisma.$GroupMessageReactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of GroupMessageReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GroupMessageReactionCountArgs} args - Arguments to filter GroupMessageReactions to count.
+     * @example
+     * // Count the number of GroupMessageReactions
+     * const count = await prisma.groupMessageReaction.count({
+     *   where: {
+     *     // ... the filter for the GroupMessageReactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends GroupMessageReactionCountArgs>(
+      args?: Subset<T, GroupMessageReactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GroupMessageReactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GroupMessageReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GroupMessageReactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GroupMessageReactionAggregateArgs>(args: Subset<T, GroupMessageReactionAggregateArgs>): Prisma.PrismaPromise<GetGroupMessageReactionAggregateType<T>>
+
+    /**
+     * Group by GroupMessageReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GroupMessageReactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GroupMessageReactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GroupMessageReactionGroupByArgs['orderBy'] }
+        : { orderBy?: GroupMessageReactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GroupMessageReactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGroupMessageReactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GroupMessageReaction model
+   */
+  readonly fields: GroupMessageReactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GroupMessageReaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GroupMessageReactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    message<T extends GroupMessageDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupMessageDefaultArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GroupMessageReaction model
+   */
+  interface GroupMessageReactionFieldRefs {
+    readonly id: FieldRef<"GroupMessageReaction", 'String'>
+    readonly emoji: FieldRef<"GroupMessageReaction", 'String'>
+    readonly userId: FieldRef<"GroupMessageReaction", 'String'>
+    readonly messageId: FieldRef<"GroupMessageReaction", 'String'>
+    readonly createdAt: FieldRef<"GroupMessageReaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GroupMessageReaction findUnique
+   */
+  export type GroupMessageReactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which GroupMessageReaction to fetch.
+     */
+    where: GroupMessageReactionWhereUniqueInput
+  }
+
+  /**
+   * GroupMessageReaction findUniqueOrThrow
+   */
+  export type GroupMessageReactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which GroupMessageReaction to fetch.
+     */
+    where: GroupMessageReactionWhereUniqueInput
+  }
+
+  /**
+   * GroupMessageReaction findFirst
+   */
+  export type GroupMessageReactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which GroupMessageReaction to fetch.
+     */
+    where?: GroupMessageReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GroupMessageReactions to fetch.
+     */
+    orderBy?: GroupMessageReactionOrderByWithRelationInput | GroupMessageReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GroupMessageReactions.
+     */
+    cursor?: GroupMessageReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GroupMessageReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GroupMessageReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GroupMessageReactions.
+     */
+    distinct?: GroupMessageReactionScalarFieldEnum | GroupMessageReactionScalarFieldEnum[]
+  }
+
+  /**
+   * GroupMessageReaction findFirstOrThrow
+   */
+  export type GroupMessageReactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which GroupMessageReaction to fetch.
+     */
+    where?: GroupMessageReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GroupMessageReactions to fetch.
+     */
+    orderBy?: GroupMessageReactionOrderByWithRelationInput | GroupMessageReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GroupMessageReactions.
+     */
+    cursor?: GroupMessageReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GroupMessageReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GroupMessageReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GroupMessageReactions.
+     */
+    distinct?: GroupMessageReactionScalarFieldEnum | GroupMessageReactionScalarFieldEnum[]
+  }
+
+  /**
+   * GroupMessageReaction findMany
+   */
+  export type GroupMessageReactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which GroupMessageReactions to fetch.
+     */
+    where?: GroupMessageReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GroupMessageReactions to fetch.
+     */
+    orderBy?: GroupMessageReactionOrderByWithRelationInput | GroupMessageReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GroupMessageReactions.
+     */
+    cursor?: GroupMessageReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GroupMessageReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GroupMessageReactions.
+     */
+    skip?: number
+    distinct?: GroupMessageReactionScalarFieldEnum | GroupMessageReactionScalarFieldEnum[]
+  }
+
+  /**
+   * GroupMessageReaction create
+   */
+  export type GroupMessageReactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a GroupMessageReaction.
+     */
+    data: XOR<GroupMessageReactionCreateInput, GroupMessageReactionUncheckedCreateInput>
+  }
+
+  /**
+   * GroupMessageReaction createMany
+   */
+  export type GroupMessageReactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GroupMessageReactions.
+     */
+    data: GroupMessageReactionCreateManyInput | GroupMessageReactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GroupMessageReaction createManyAndReturn
+   */
+  export type GroupMessageReactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many GroupMessageReactions.
+     */
+    data: GroupMessageReactionCreateManyInput | GroupMessageReactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GroupMessageReaction update
+   */
+  export type GroupMessageReactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a GroupMessageReaction.
+     */
+    data: XOR<GroupMessageReactionUpdateInput, GroupMessageReactionUncheckedUpdateInput>
+    /**
+     * Choose, which GroupMessageReaction to update.
+     */
+    where: GroupMessageReactionWhereUniqueInput
+  }
+
+  /**
+   * GroupMessageReaction updateMany
+   */
+  export type GroupMessageReactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GroupMessageReactions.
+     */
+    data: XOR<GroupMessageReactionUpdateManyMutationInput, GroupMessageReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which GroupMessageReactions to update
+     */
+    where?: GroupMessageReactionWhereInput
+    /**
+     * Limit how many GroupMessageReactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * GroupMessageReaction updateManyAndReturn
+   */
+  export type GroupMessageReactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * The data used to update GroupMessageReactions.
+     */
+    data: XOR<GroupMessageReactionUpdateManyMutationInput, GroupMessageReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which GroupMessageReactions to update
+     */
+    where?: GroupMessageReactionWhereInput
+    /**
+     * Limit how many GroupMessageReactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GroupMessageReaction upsert
+   */
+  export type GroupMessageReactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the GroupMessageReaction to update in case it exists.
+     */
+    where: GroupMessageReactionWhereUniqueInput
+    /**
+     * In case the GroupMessageReaction found by the `where` argument doesn't exist, create a new GroupMessageReaction with this data.
+     */
+    create: XOR<GroupMessageReactionCreateInput, GroupMessageReactionUncheckedCreateInput>
+    /**
+     * In case the GroupMessageReaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GroupMessageReactionUpdateInput, GroupMessageReactionUncheckedUpdateInput>
+  }
+
+  /**
+   * GroupMessageReaction delete
+   */
+  export type GroupMessageReactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
+    /**
+     * Filter which GroupMessageReaction to delete.
+     */
+    where: GroupMessageReactionWhereUniqueInput
+  }
+
+  /**
+   * GroupMessageReaction deleteMany
+   */
+  export type GroupMessageReactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GroupMessageReactions to delete
+     */
+    where?: GroupMessageReactionWhereInput
+    /**
+     * Limit how many GroupMessageReactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * GroupMessageReaction without action
+   */
+  export type GroupMessageReactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GroupMessageReaction
+     */
+    select?: GroupMessageReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GroupMessageReaction
+     */
+    omit?: GroupMessageReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupMessageReactionInclude<ExtArgs> | null
   }
 
 
@@ -19891,6 +21122,17 @@ export namespace Prisma {
   export type GroupMessageScalarFieldEnum = (typeof GroupMessageScalarFieldEnum)[keyof typeof GroupMessageScalarFieldEnum]
 
 
+  export const GroupMessageReactionScalarFieldEnum: {
+    id: 'id',
+    emoji: 'emoji',
+    userId: 'userId',
+    messageId: 'messageId',
+    createdAt: 'createdAt'
+  };
+
+  export type GroupMessageReactionScalarFieldEnum = (typeof GroupMessageReactionScalarFieldEnum)[keyof typeof GroupMessageReactionScalarFieldEnum]
+
+
   export const GroupTaskScalarFieldEnum: {
     id: 'id',
     groupId: 'groupId',
@@ -20036,6 +21278,7 @@ export namespace Prisma {
     accounts?: AccountListRelationFilter
     aiConversations?: AIConversationListRelationFilter
     reactions?: ReactionListRelationFilter
+    groupMessageReactions?: GroupMessageReactionListRelationFilter
     aiProfile?: XOR<UserAIProfileNullableScalarRelationFilter, UserAIProfileWhereInput> | null
     createdGroups?: GroupListRelationFilter
     groupMembers?: GroupMemberListRelationFilter
@@ -20061,6 +21304,7 @@ export namespace Prisma {
     accounts?: AccountOrderByRelationAggregateInput
     aiConversations?: AIConversationOrderByRelationAggregateInput
     reactions?: ReactionOrderByRelationAggregateInput
+    groupMessageReactions?: GroupMessageReactionOrderByRelationAggregateInput
     aiProfile?: UserAIProfileOrderByWithRelationInput
     createdGroups?: GroupOrderByRelationAggregateInput
     groupMembers?: GroupMemberOrderByRelationAggregateInput
@@ -20089,6 +21333,7 @@ export namespace Prisma {
     accounts?: AccountListRelationFilter
     aiConversations?: AIConversationListRelationFilter
     reactions?: ReactionListRelationFilter
+    groupMessageReactions?: GroupMessageReactionListRelationFilter
     aiProfile?: XOR<UserAIProfileNullableScalarRelationFilter, UserAIProfileWhereInput> | null
     createdGroups?: GroupListRelationFilter
     groupMembers?: GroupMemberListRelationFilter
@@ -20909,6 +22154,7 @@ export namespace Prisma {
     replies?: GroupMessageListRelationFilter
     group?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     sender?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    reactions?: GroupMessageReactionListRelationFilter
   }
 
   export type GroupMessageOrderByWithRelationInput = {
@@ -20927,6 +22173,7 @@ export namespace Prisma {
     replies?: GroupMessageOrderByRelationAggregateInput
     group?: GroupOrderByWithRelationInput
     sender?: UserOrderByWithRelationInput
+    reactions?: GroupMessageReactionOrderByRelationAggregateInput
   }
 
   export type GroupMessageWhereUniqueInput = Prisma.AtLeast<{
@@ -20948,6 +22195,7 @@ export namespace Prisma {
     replies?: GroupMessageListRelationFilter
     group?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     sender?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    reactions?: GroupMessageReactionListRelationFilter
   }, "id">
 
   export type GroupMessageOrderByWithAggregationInput = {
@@ -20982,6 +22230,65 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableWithAggregatesFilter<"GroupMessage"> | Date | string | null
     deletedForUsers?: StringNullableListFilter<"GroupMessage">
     aiModel?: StringNullableWithAggregatesFilter<"GroupMessage"> | string | null
+  }
+
+  export type GroupMessageReactionWhereInput = {
+    AND?: GroupMessageReactionWhereInput | GroupMessageReactionWhereInput[]
+    OR?: GroupMessageReactionWhereInput[]
+    NOT?: GroupMessageReactionWhereInput | GroupMessageReactionWhereInput[]
+    id?: StringFilter<"GroupMessageReaction"> | string
+    emoji?: StringFilter<"GroupMessageReaction"> | string
+    userId?: StringFilter<"GroupMessageReaction"> | string
+    messageId?: StringFilter<"GroupMessageReaction"> | string
+    createdAt?: DateTimeFilter<"GroupMessageReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    message?: XOR<GroupMessageScalarRelationFilter, GroupMessageWhereInput>
+  }
+
+  export type GroupMessageReactionOrderByWithRelationInput = {
+    id?: SortOrder
+    emoji?: SortOrder
+    userId?: SortOrder
+    messageId?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    message?: GroupMessageOrderByWithRelationInput
+  }
+
+  export type GroupMessageReactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_messageId_emoji?: GroupMessageReactionUserIdMessageIdEmojiCompoundUniqueInput
+    AND?: GroupMessageReactionWhereInput | GroupMessageReactionWhereInput[]
+    OR?: GroupMessageReactionWhereInput[]
+    NOT?: GroupMessageReactionWhereInput | GroupMessageReactionWhereInput[]
+    emoji?: StringFilter<"GroupMessageReaction"> | string
+    userId?: StringFilter<"GroupMessageReaction"> | string
+    messageId?: StringFilter<"GroupMessageReaction"> | string
+    createdAt?: DateTimeFilter<"GroupMessageReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    message?: XOR<GroupMessageScalarRelationFilter, GroupMessageWhereInput>
+  }, "id" | "userId_messageId_emoji">
+
+  export type GroupMessageReactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    emoji?: SortOrder
+    userId?: SortOrder
+    messageId?: SortOrder
+    createdAt?: SortOrder
+    _count?: GroupMessageReactionCountOrderByAggregateInput
+    _max?: GroupMessageReactionMaxOrderByAggregateInput
+    _min?: GroupMessageReactionMinOrderByAggregateInput
+  }
+
+  export type GroupMessageReactionScalarWhereWithAggregatesInput = {
+    AND?: GroupMessageReactionScalarWhereWithAggregatesInput | GroupMessageReactionScalarWhereWithAggregatesInput[]
+    OR?: GroupMessageReactionScalarWhereWithAggregatesInput[]
+    NOT?: GroupMessageReactionScalarWhereWithAggregatesInput | GroupMessageReactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GroupMessageReaction"> | string
+    emoji?: StringWithAggregatesFilter<"GroupMessageReaction"> | string
+    userId?: StringWithAggregatesFilter<"GroupMessageReaction"> | string
+    messageId?: StringWithAggregatesFilter<"GroupMessageReaction"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"GroupMessageReaction"> | Date | string
   }
 
   export type GroupTaskWhereInput = {
@@ -21160,6 +22467,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -21185,6 +22493,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -21210,6 +22519,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -21235,6 +22545,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -22091,6 +23402,7 @@ export namespace Prisma {
     replies?: GroupMessageCreateNestedManyWithoutReplyToInput
     group: GroupCreateNestedOneWithoutMessagesInput
     sender?: UserCreateNestedOneWithoutGroupMessagesInput
+    reactions?: GroupMessageReactionCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageUncheckedCreateInput = {
@@ -22106,6 +23418,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageCreatedeletedForUsersInput | string[]
     aiModel?: string | null
     replies?: GroupMessageUncheckedCreateNestedManyWithoutReplyToInput
+    reactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageUpdateInput = {
@@ -22121,6 +23434,7 @@ export namespace Prisma {
     replies?: GroupMessageUpdateManyWithoutReplyToNestedInput
     group?: GroupUpdateOneRequiredWithoutMessagesNestedInput
     sender?: UserUpdateOneWithoutGroupMessagesNestedInput
+    reactions?: GroupMessageReactionUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateInput = {
@@ -22136,6 +23450,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
     aiModel?: NullableStringFieldUpdateOperationsInput | string | null
     replies?: GroupMessageUncheckedUpdateManyWithoutReplyToNestedInput
+    reactions?: GroupMessageReactionUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageCreateManyInput = {
@@ -22175,6 +23490,60 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
     aiModel?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type GroupMessageReactionCreateInput = {
+    id?: string
+    emoji: string
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutGroupMessageReactionsInput
+    message: GroupMessageCreateNestedOneWithoutReactionsInput
+  }
+
+  export type GroupMessageReactionUncheckedCreateInput = {
+    id?: string
+    emoji: string
+    userId: string
+    messageId: string
+    createdAt?: Date | string
+  }
+
+  export type GroupMessageReactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutGroupMessageReactionsNestedInput
+    message?: GroupMessageUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type GroupMessageReactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GroupMessageReactionCreateManyInput = {
+    id?: string
+    emoji: string
+    userId: string
+    messageId: string
+    createdAt?: Date | string
+  }
+
+  export type GroupMessageReactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GroupMessageReactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type GroupTaskCreateInput = {
@@ -22432,6 +23801,12 @@ export namespace Prisma {
     none?: ReactionWhereInput
   }
 
+  export type GroupMessageReactionListRelationFilter = {
+    every?: GroupMessageReactionWhereInput
+    some?: GroupMessageReactionWhereInput
+    none?: GroupMessageReactionWhereInput
+  }
+
   export type UserAIProfileNullableScalarRelationFilter = {
     is?: UserAIProfileWhereInput | null
     isNot?: UserAIProfileWhereInput | null
@@ -22483,6 +23858,10 @@ export namespace Prisma {
   }
 
   export type ReactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type GroupMessageReactionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -23170,6 +24549,41 @@ export namespace Prisma {
     aiModel?: SortOrder
   }
 
+  export type GroupMessageScalarRelationFilter = {
+    is?: GroupMessageWhereInput
+    isNot?: GroupMessageWhereInput
+  }
+
+  export type GroupMessageReactionUserIdMessageIdEmojiCompoundUniqueInput = {
+    userId: string
+    messageId: string
+    emoji: string
+  }
+
+  export type GroupMessageReactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    emoji?: SortOrder
+    userId?: SortOrder
+    messageId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type GroupMessageReactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    emoji?: SortOrder
+    userId?: SortOrder
+    messageId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type GroupMessageReactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    emoji?: SortOrder
+    userId?: SortOrder
+    messageId?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type TaskReminderListRelationFilter = {
     every?: TaskReminderWhereInput
     some?: TaskReminderWhereInput
@@ -23291,6 +24705,13 @@ export namespace Prisma {
     connect?: ReactionWhereUniqueInput | ReactionWhereUniqueInput[]
   }
 
+  export type GroupMessageReactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutUserInput, GroupMessageReactionUncheckedCreateWithoutUserInput> | GroupMessageReactionCreateWithoutUserInput[] | GroupMessageReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutUserInput | GroupMessageReactionCreateOrConnectWithoutUserInput[]
+    createMany?: GroupMessageReactionCreateManyUserInputEnvelope
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+  }
+
   export type UserAIProfileCreateNestedOneWithoutUserInput = {
     create?: XOR<UserAIProfileCreateWithoutUserInput, UserAIProfileUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserAIProfileCreateOrConnectWithoutUserInput
@@ -23364,6 +24785,13 @@ export namespace Prisma {
     connectOrCreate?: ReactionCreateOrConnectWithoutUserInput | ReactionCreateOrConnectWithoutUserInput[]
     createMany?: ReactionCreateManyUserInputEnvelope
     connect?: ReactionWhereUniqueInput | ReactionWhereUniqueInput[]
+  }
+
+  export type GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutUserInput, GroupMessageReactionUncheckedCreateWithoutUserInput> | GroupMessageReactionCreateWithoutUserInput[] | GroupMessageReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutUserInput | GroupMessageReactionCreateOrConnectWithoutUserInput[]
+    createMany?: GroupMessageReactionCreateManyUserInputEnvelope
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
   }
 
   export type UserAIProfileUncheckedCreateNestedOneWithoutUserInput = {
@@ -23494,6 +24922,20 @@ export namespace Prisma {
     update?: ReactionUpdateWithWhereUniqueWithoutUserInput | ReactionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ReactionUpdateManyWithWhereWithoutUserInput | ReactionUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ReactionScalarWhereInput | ReactionScalarWhereInput[]
+  }
+
+  export type GroupMessageReactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutUserInput, GroupMessageReactionUncheckedCreateWithoutUserInput> | GroupMessageReactionCreateWithoutUserInput[] | GroupMessageReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutUserInput | GroupMessageReactionCreateOrConnectWithoutUserInput[]
+    upsert?: GroupMessageReactionUpsertWithWhereUniqueWithoutUserInput | GroupMessageReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: GroupMessageReactionCreateManyUserInputEnvelope
+    set?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    disconnect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    delete?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    update?: GroupMessageReactionUpdateWithWhereUniqueWithoutUserInput | GroupMessageReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: GroupMessageReactionUpdateManyWithWhereWithoutUserInput | GroupMessageReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: GroupMessageReactionScalarWhereInput | GroupMessageReactionScalarWhereInput[]
   }
 
   export type UserAIProfileUpdateOneWithoutUserNestedInput = {
@@ -23643,6 +25085,20 @@ export namespace Prisma {
     update?: ReactionUpdateWithWhereUniqueWithoutUserInput | ReactionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ReactionUpdateManyWithWhereWithoutUserInput | ReactionUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ReactionScalarWhereInput | ReactionScalarWhereInput[]
+  }
+
+  export type GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutUserInput, GroupMessageReactionUncheckedCreateWithoutUserInput> | GroupMessageReactionCreateWithoutUserInput[] | GroupMessageReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutUserInput | GroupMessageReactionCreateOrConnectWithoutUserInput[]
+    upsert?: GroupMessageReactionUpsertWithWhereUniqueWithoutUserInput | GroupMessageReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: GroupMessageReactionCreateManyUserInputEnvelope
+    set?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    disconnect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    delete?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    update?: GroupMessageReactionUpdateWithWhereUniqueWithoutUserInput | GroupMessageReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: GroupMessageReactionUpdateManyWithWhereWithoutUserInput | GroupMessageReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: GroupMessageReactionScalarWhereInput | GroupMessageReactionScalarWhereInput[]
   }
 
   export type UserAIProfileUncheckedUpdateOneWithoutUserNestedInput = {
@@ -24328,11 +25784,25 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type GroupMessageReactionCreateNestedManyWithoutMessageInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutMessageInput, GroupMessageReactionUncheckedCreateWithoutMessageInput> | GroupMessageReactionCreateWithoutMessageInput[] | GroupMessageReactionUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutMessageInput | GroupMessageReactionCreateOrConnectWithoutMessageInput[]
+    createMany?: GroupMessageReactionCreateManyMessageInputEnvelope
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+  }
+
   export type GroupMessageUncheckedCreateNestedManyWithoutReplyToInput = {
     create?: XOR<GroupMessageCreateWithoutReplyToInput, GroupMessageUncheckedCreateWithoutReplyToInput> | GroupMessageCreateWithoutReplyToInput[] | GroupMessageUncheckedCreateWithoutReplyToInput[]
     connectOrCreate?: GroupMessageCreateOrConnectWithoutReplyToInput | GroupMessageCreateOrConnectWithoutReplyToInput[]
     createMany?: GroupMessageCreateManyReplyToInputEnvelope
     connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
+  }
+
+  export type GroupMessageReactionUncheckedCreateNestedManyWithoutMessageInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutMessageInput, GroupMessageReactionUncheckedCreateWithoutMessageInput> | GroupMessageReactionCreateWithoutMessageInput[] | GroupMessageReactionUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutMessageInput | GroupMessageReactionCreateOrConnectWithoutMessageInput[]
+    createMany?: GroupMessageReactionCreateManyMessageInputEnvelope
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
   }
 
   export type GroupMessageUpdatedeletedForUsersInput = {
@@ -24382,6 +25852,20 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGroupMessagesInput, UserUpdateWithoutGroupMessagesInput>, UserUncheckedUpdateWithoutGroupMessagesInput>
   }
 
+  export type GroupMessageReactionUpdateManyWithoutMessageNestedInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutMessageInput, GroupMessageReactionUncheckedCreateWithoutMessageInput> | GroupMessageReactionCreateWithoutMessageInput[] | GroupMessageReactionUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutMessageInput | GroupMessageReactionCreateOrConnectWithoutMessageInput[]
+    upsert?: GroupMessageReactionUpsertWithWhereUniqueWithoutMessageInput | GroupMessageReactionUpsertWithWhereUniqueWithoutMessageInput[]
+    createMany?: GroupMessageReactionCreateManyMessageInputEnvelope
+    set?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    disconnect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    delete?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    update?: GroupMessageReactionUpdateWithWhereUniqueWithoutMessageInput | GroupMessageReactionUpdateWithWhereUniqueWithoutMessageInput[]
+    updateMany?: GroupMessageReactionUpdateManyWithWhereWithoutMessageInput | GroupMessageReactionUpdateManyWithWhereWithoutMessageInput[]
+    deleteMany?: GroupMessageReactionScalarWhereInput | GroupMessageReactionScalarWhereInput[]
+  }
+
   export type GroupMessageUncheckedUpdateManyWithoutReplyToNestedInput = {
     create?: XOR<GroupMessageCreateWithoutReplyToInput, GroupMessageUncheckedCreateWithoutReplyToInput> | GroupMessageCreateWithoutReplyToInput[] | GroupMessageUncheckedCreateWithoutReplyToInput[]
     connectOrCreate?: GroupMessageCreateOrConnectWithoutReplyToInput | GroupMessageCreateOrConnectWithoutReplyToInput[]
@@ -24394,6 +25878,48 @@ export namespace Prisma {
     update?: GroupMessageUpdateWithWhereUniqueWithoutReplyToInput | GroupMessageUpdateWithWhereUniqueWithoutReplyToInput[]
     updateMany?: GroupMessageUpdateManyWithWhereWithoutReplyToInput | GroupMessageUpdateManyWithWhereWithoutReplyToInput[]
     deleteMany?: GroupMessageScalarWhereInput | GroupMessageScalarWhereInput[]
+  }
+
+  export type GroupMessageReactionUncheckedUpdateManyWithoutMessageNestedInput = {
+    create?: XOR<GroupMessageReactionCreateWithoutMessageInput, GroupMessageReactionUncheckedCreateWithoutMessageInput> | GroupMessageReactionCreateWithoutMessageInput[] | GroupMessageReactionUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: GroupMessageReactionCreateOrConnectWithoutMessageInput | GroupMessageReactionCreateOrConnectWithoutMessageInput[]
+    upsert?: GroupMessageReactionUpsertWithWhereUniqueWithoutMessageInput | GroupMessageReactionUpsertWithWhereUniqueWithoutMessageInput[]
+    createMany?: GroupMessageReactionCreateManyMessageInputEnvelope
+    set?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    disconnect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    delete?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    connect?: GroupMessageReactionWhereUniqueInput | GroupMessageReactionWhereUniqueInput[]
+    update?: GroupMessageReactionUpdateWithWhereUniqueWithoutMessageInput | GroupMessageReactionUpdateWithWhereUniqueWithoutMessageInput[]
+    updateMany?: GroupMessageReactionUpdateManyWithWhereWithoutMessageInput | GroupMessageReactionUpdateManyWithWhereWithoutMessageInput[]
+    deleteMany?: GroupMessageReactionScalarWhereInput | GroupMessageReactionScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutGroupMessageReactionsInput = {
+    create?: XOR<UserCreateWithoutGroupMessageReactionsInput, UserUncheckedCreateWithoutGroupMessageReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutGroupMessageReactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type GroupMessageCreateNestedOneWithoutReactionsInput = {
+    create?: XOR<GroupMessageCreateWithoutReactionsInput, GroupMessageUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: GroupMessageCreateOrConnectWithoutReactionsInput
+    connect?: GroupMessageWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutGroupMessageReactionsNestedInput = {
+    create?: XOR<UserCreateWithoutGroupMessageReactionsInput, UserUncheckedCreateWithoutGroupMessageReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutGroupMessageReactionsInput
+    upsert?: UserUpsertWithoutGroupMessageReactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGroupMessageReactionsInput, UserUpdateWithoutGroupMessageReactionsInput>, UserUncheckedUpdateWithoutGroupMessageReactionsInput>
+  }
+
+  export type GroupMessageUpdateOneRequiredWithoutReactionsNestedInput = {
+    create?: XOR<GroupMessageCreateWithoutReactionsInput, GroupMessageUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: GroupMessageCreateOrConnectWithoutReactionsInput
+    upsert?: GroupMessageUpsertWithoutReactionsInput
+    connect?: GroupMessageWhereUniqueInput
+    update?: XOR<XOR<GroupMessageUpdateToOneWithWhereWithoutReactionsInput, GroupMessageUpdateWithoutReactionsInput>, GroupMessageUncheckedUpdateWithoutReactionsInput>
   }
 
   export type GroupCreateNestedOneWithoutTasksInput = {
@@ -24842,6 +26368,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type GroupMessageReactionCreateWithoutUserInput = {
+    id?: string
+    emoji: string
+    createdAt?: Date | string
+    message: GroupMessageCreateNestedOneWithoutReactionsInput
+  }
+
+  export type GroupMessageReactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    emoji: string
+    messageId: string
+    createdAt?: Date | string
+  }
+
+  export type GroupMessageReactionCreateOrConnectWithoutUserInput = {
+    where: GroupMessageReactionWhereUniqueInput
+    create: XOR<GroupMessageReactionCreateWithoutUserInput, GroupMessageReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type GroupMessageReactionCreateManyUserInputEnvelope = {
+    data: GroupMessageReactionCreateManyUserInput | GroupMessageReactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserAIProfileCreateWithoutUserInput = {
     id?: string
     personality?: string
@@ -24943,6 +26493,7 @@ export namespace Prisma {
     replyTo?: GroupMessageCreateNestedOneWithoutRepliesInput
     replies?: GroupMessageCreateNestedManyWithoutReplyToInput
     group: GroupCreateNestedOneWithoutMessagesInput
+    reactions?: GroupMessageReactionCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageUncheckedCreateWithoutSenderInput = {
@@ -24957,6 +26508,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageCreatedeletedForUsersInput | string[]
     aiModel?: string | null
     replies?: GroupMessageUncheckedCreateNestedManyWithoutReplyToInput
+    reactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageCreateOrConnectWithoutSenderInput = {
@@ -25193,6 +26745,33 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Reaction"> | Date | string
   }
 
+  export type GroupMessageReactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: GroupMessageReactionWhereUniqueInput
+    update: XOR<GroupMessageReactionUpdateWithoutUserInput, GroupMessageReactionUncheckedUpdateWithoutUserInput>
+    create: XOR<GroupMessageReactionCreateWithoutUserInput, GroupMessageReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type GroupMessageReactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: GroupMessageReactionWhereUniqueInput
+    data: XOR<GroupMessageReactionUpdateWithoutUserInput, GroupMessageReactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type GroupMessageReactionUpdateManyWithWhereWithoutUserInput = {
+    where: GroupMessageReactionScalarWhereInput
+    data: XOR<GroupMessageReactionUpdateManyMutationInput, GroupMessageReactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type GroupMessageReactionScalarWhereInput = {
+    AND?: GroupMessageReactionScalarWhereInput | GroupMessageReactionScalarWhereInput[]
+    OR?: GroupMessageReactionScalarWhereInput[]
+    NOT?: GroupMessageReactionScalarWhereInput | GroupMessageReactionScalarWhereInput[]
+    id?: StringFilter<"GroupMessageReaction"> | string
+    emoji?: StringFilter<"GroupMessageReaction"> | string
+    userId?: StringFilter<"GroupMessageReaction"> | string
+    messageId?: StringFilter<"GroupMessageReaction"> | string
+    createdAt?: DateTimeFilter<"GroupMessageReaction"> | Date | string
+  }
+
   export type UserAIProfileUpsertWithoutUserInput = {
     update: XOR<UserAIProfileUpdateWithoutUserInput, UserAIProfileUncheckedUpdateWithoutUserInput>
     create: XOR<UserAIProfileCreateWithoutUserInput, UserAIProfileUncheckedCreateWithoutUserInput>
@@ -25384,6 +26963,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
     groupMessages?: GroupMessageCreateNestedManyWithoutSenderInput
@@ -25408,6 +26988,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     groupMessages?: GroupMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -25448,6 +27029,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
     groupMessages?: GroupMessageUpdateManyWithoutSenderNestedInput
@@ -25472,6 +27054,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     groupMessages?: GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -25495,6 +27078,7 @@ export namespace Prisma {
     sessions?: ChatSessionCreateNestedManyWithoutParticipantsInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -25519,6 +27103,7 @@ export namespace Prisma {
     sessions?: ChatSessionUncheckedCreateNestedManyWithoutParticipantsInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -25559,6 +27144,7 @@ export namespace Prisma {
     sessions?: ChatSessionUpdateManyWithoutParticipantsNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -25583,6 +27169,7 @@ export namespace Prisma {
     sessions?: ChatSessionUncheckedUpdateManyWithoutParticipantsNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -25607,6 +27194,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -25631,6 +27219,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -25745,6 +27334,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -25769,6 +27359,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -25949,6 +27540,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -25973,6 +27565,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -26189,6 +27782,7 @@ export namespace Prisma {
     sessions?: ChatSessionCreateNestedManyWithoutParticipantsInput
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -26213,6 +27807,7 @@ export namespace Prisma {
     sessions?: ChatSessionUncheckedCreateNestedManyWithoutParticipantsInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -26284,6 +27879,7 @@ export namespace Prisma {
     sessions?: ChatSessionUpdateManyWithoutParticipantsNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -26308,6 +27904,7 @@ export namespace Prisma {
     sessions?: ChatSessionUncheckedUpdateManyWithoutParticipantsNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -26369,6 +27966,7 @@ export namespace Prisma {
     sessions?: ChatSessionCreateNestedManyWithoutParticipantsInput
     accounts?: AccountCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -26393,6 +27991,7 @@ export namespace Prisma {
     sessions?: ChatSessionUncheckedCreateNestedManyWithoutParticipantsInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -26459,6 +28058,7 @@ export namespace Prisma {
     sessions?: ChatSessionUpdateManyWithoutParticipantsNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -26483,6 +28083,7 @@ export namespace Prisma {
     sessions?: ChatSessionUncheckedUpdateManyWithoutParticipantsNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -26588,6 +28189,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
     groupMessages?: GroupMessageCreateNestedManyWithoutSenderInput
@@ -26612,6 +28214,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     groupMessages?: GroupMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -26660,6 +28263,7 @@ export namespace Prisma {
     replyTo?: GroupMessageCreateNestedOneWithoutRepliesInput
     replies?: GroupMessageCreateNestedManyWithoutReplyToInput
     sender?: UserCreateNestedOneWithoutGroupMessagesInput
+    reactions?: GroupMessageReactionCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageUncheckedCreateWithoutGroupInput = {
@@ -26674,6 +28278,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageCreatedeletedForUsersInput | string[]
     aiModel?: string | null
     replies?: GroupMessageUncheckedCreateNestedManyWithoutReplyToInput
+    reactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageCreateOrConnectWithoutGroupInput = {
@@ -26754,6 +28359,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
     groupMessages?: GroupMessageUpdateManyWithoutSenderNestedInput
@@ -26778,6 +28384,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     groupMessages?: GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -26883,6 +28490,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMessages?: GroupMessageCreateNestedManyWithoutSenderInput
@@ -26907,6 +28515,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMessages?: GroupMessageUncheckedCreateNestedManyWithoutSenderInput
@@ -26986,6 +28595,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMessages?: GroupMessageUpdateManyWithoutSenderNestedInput
@@ -27010,6 +28620,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMessages?: GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -27029,6 +28640,7 @@ export namespace Prisma {
     replyTo?: GroupMessageCreateNestedOneWithoutRepliesInput
     group: GroupCreateNestedOneWithoutMessagesInput
     sender?: UserCreateNestedOneWithoutGroupMessagesInput
+    reactions?: GroupMessageReactionCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageUncheckedCreateWithoutRepliesInput = {
@@ -27043,6 +28655,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     deletedForUsers?: GroupMessageCreatedeletedForUsersInput | string[]
     aiModel?: string | null
+    reactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageCreateOrConnectWithoutRepliesInput = {
@@ -27062,6 +28675,7 @@ export namespace Prisma {
     replies?: GroupMessageCreateNestedManyWithoutReplyToInput
     group: GroupCreateNestedOneWithoutMessagesInput
     sender?: UserCreateNestedOneWithoutGroupMessagesInput
+    reactions?: GroupMessageReactionCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageUncheckedCreateWithoutReplyToInput = {
@@ -27076,6 +28690,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageCreatedeletedForUsersInput | string[]
     aiModel?: string | null
     replies?: GroupMessageUncheckedCreateNestedManyWithoutReplyToInput
+    reactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutMessageInput
   }
 
   export type GroupMessageCreateOrConnectWithoutReplyToInput = {
@@ -27138,6 +28753,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -27162,6 +28778,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -27172,6 +28789,30 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutGroupMessagesInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutGroupMessagesInput, UserUncheckedCreateWithoutGroupMessagesInput>
+  }
+
+  export type GroupMessageReactionCreateWithoutMessageInput = {
+    id?: string
+    emoji: string
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutGroupMessageReactionsInput
+  }
+
+  export type GroupMessageReactionUncheckedCreateWithoutMessageInput = {
+    id?: string
+    emoji: string
+    userId: string
+    createdAt?: Date | string
+  }
+
+  export type GroupMessageReactionCreateOrConnectWithoutMessageInput = {
+    where: GroupMessageReactionWhereUniqueInput
+    create: XOR<GroupMessageReactionCreateWithoutMessageInput, GroupMessageReactionUncheckedCreateWithoutMessageInput>
+  }
+
+  export type GroupMessageReactionCreateManyMessageInputEnvelope = {
+    data: GroupMessageReactionCreateManyMessageInput | GroupMessageReactionCreateManyMessageInput[]
+    skipDuplicates?: boolean
   }
 
   export type GroupMessageUpsertWithoutRepliesInput = {
@@ -27197,6 +28838,7 @@ export namespace Prisma {
     replyTo?: GroupMessageUpdateOneWithoutRepliesNestedInput
     group?: GroupUpdateOneRequiredWithoutMessagesNestedInput
     sender?: UserUpdateOneWithoutGroupMessagesNestedInput
+    reactions?: GroupMessageReactionUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateWithoutRepliesInput = {
@@ -27211,6 +28853,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
     aiModel?: NullableStringFieldUpdateOperationsInput | string | null
+    reactions?: GroupMessageReactionUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUpsertWithWhereUniqueWithoutReplyToInput = {
@@ -27296,6 +28939,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -27320,11 +28964,220 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     assignedTasks?: GroupTaskUncheckedUpdateManyWithoutAssigneeNestedInput
     createdTasks?: GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type GroupMessageReactionUpsertWithWhereUniqueWithoutMessageInput = {
+    where: GroupMessageReactionWhereUniqueInput
+    update: XOR<GroupMessageReactionUpdateWithoutMessageInput, GroupMessageReactionUncheckedUpdateWithoutMessageInput>
+    create: XOR<GroupMessageReactionCreateWithoutMessageInput, GroupMessageReactionUncheckedCreateWithoutMessageInput>
+  }
+
+  export type GroupMessageReactionUpdateWithWhereUniqueWithoutMessageInput = {
+    where: GroupMessageReactionWhereUniqueInput
+    data: XOR<GroupMessageReactionUpdateWithoutMessageInput, GroupMessageReactionUncheckedUpdateWithoutMessageInput>
+  }
+
+  export type GroupMessageReactionUpdateManyWithWhereWithoutMessageInput = {
+    where: GroupMessageReactionScalarWhereInput
+    data: XOR<GroupMessageReactionUpdateManyMutationInput, GroupMessageReactionUncheckedUpdateManyWithoutMessageInput>
+  }
+
+  export type UserCreateWithoutGroupMessageReactionsInput = {
+    id?: string
+    email: string
+    name?: string | null
+    image?: string | null
+    password?: string | null
+    emailVerified?: Date | string | null
+    lastSeen?: Date | string
+    isOnline?: boolean
+    preferredAIModel?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: MessageCreateNestedManyWithoutSenderInput
+    sessions?: ChatSessionCreateNestedManyWithoutParticipantsInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    aiConversations?: AIConversationCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
+    createdGroups?: GroupCreateNestedManyWithoutCreatorInput
+    groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
+    groupMessages?: GroupMessageCreateNestedManyWithoutSenderInput
+    assignedTasks?: GroupTaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: GroupTaskCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutGroupMessageReactionsInput = {
+    id?: string
+    email: string
+    name?: string | null
+    image?: string | null
+    password?: string | null
+    emailVerified?: Date | string | null
+    lastSeen?: Date | string
+    isOnline?: boolean
+    preferredAIModel?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
+    sessions?: ChatSessionUncheckedCreateNestedManyWithoutParticipantsInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
+    createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
+    groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    groupMessages?: GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+    assignedTasks?: GroupTaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: GroupTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutGroupMessageReactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutGroupMessageReactionsInput, UserUncheckedCreateWithoutGroupMessageReactionsInput>
+  }
+
+  export type GroupMessageCreateWithoutReactionsInput = {
+    id?: string
+    isAI?: boolean
+    content: string
+    createdAt?: Date | string
+    editedAt?: Date | string | null
+    deletedAt?: Date | string | null
+    deletedForUsers?: GroupMessageCreatedeletedForUsersInput | string[]
+    aiModel?: string | null
+    replyTo?: GroupMessageCreateNestedOneWithoutRepliesInput
+    replies?: GroupMessageCreateNestedManyWithoutReplyToInput
+    group: GroupCreateNestedOneWithoutMessagesInput
+    sender?: UserCreateNestedOneWithoutGroupMessagesInput
+  }
+
+  export type GroupMessageUncheckedCreateWithoutReactionsInput = {
+    id?: string
+    groupId: string
+    senderId?: string | null
+    isAI?: boolean
+    content: string
+    replyToId?: string | null
+    createdAt?: Date | string
+    editedAt?: Date | string | null
+    deletedAt?: Date | string | null
+    deletedForUsers?: GroupMessageCreatedeletedForUsersInput | string[]
+    aiModel?: string | null
+    replies?: GroupMessageUncheckedCreateNestedManyWithoutReplyToInput
+  }
+
+  export type GroupMessageCreateOrConnectWithoutReactionsInput = {
+    where: GroupMessageWhereUniqueInput
+    create: XOR<GroupMessageCreateWithoutReactionsInput, GroupMessageUncheckedCreateWithoutReactionsInput>
+  }
+
+  export type UserUpsertWithoutGroupMessageReactionsInput = {
+    update: XOR<UserUpdateWithoutGroupMessageReactionsInput, UserUncheckedUpdateWithoutGroupMessageReactionsInput>
+    create: XOR<UserCreateWithoutGroupMessageReactionsInput, UserUncheckedCreateWithoutGroupMessageReactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutGroupMessageReactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutGroupMessageReactionsInput, UserUncheckedUpdateWithoutGroupMessageReactionsInput>
+  }
+
+  export type UserUpdateWithoutGroupMessageReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    isOnline?: BoolFieldUpdateOperationsInput | boolean
+    preferredAIModel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: MessageUpdateManyWithoutSenderNestedInput
+    sessions?: ChatSessionUpdateManyWithoutParticipantsNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
+    createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
+    groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
+    groupMessages?: GroupMessageUpdateManyWithoutSenderNestedInput
+    assignedTasks?: GroupTaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: GroupTaskUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutGroupMessageReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSeen?: DateTimeFieldUpdateOperationsInput | Date | string
+    isOnline?: BoolFieldUpdateOperationsInput | boolean
+    preferredAIModel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
+    sessions?: ChatSessionUncheckedUpdateManyWithoutParticipantsNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
+    createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
+    groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    groupMessages?: GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+    assignedTasks?: GroupTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: GroupTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type GroupMessageUpsertWithoutReactionsInput = {
+    update: XOR<GroupMessageUpdateWithoutReactionsInput, GroupMessageUncheckedUpdateWithoutReactionsInput>
+    create: XOR<GroupMessageCreateWithoutReactionsInput, GroupMessageUncheckedCreateWithoutReactionsInput>
+    where?: GroupMessageWhereInput
+  }
+
+  export type GroupMessageUpdateToOneWithWhereWithoutReactionsInput = {
+    where?: GroupMessageWhereInput
+    data: XOR<GroupMessageUpdateWithoutReactionsInput, GroupMessageUncheckedUpdateWithoutReactionsInput>
+  }
+
+  export type GroupMessageUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isAI?: BoolFieldUpdateOperationsInput | boolean
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
+    aiModel?: NullableStringFieldUpdateOperationsInput | string | null
+    replyTo?: GroupMessageUpdateOneWithoutRepliesNestedInput
+    replies?: GroupMessageUpdateManyWithoutReplyToNestedInput
+    group?: GroupUpdateOneRequiredWithoutMessagesNestedInput
+    sender?: UserUpdateOneWithoutGroupMessagesNestedInput
+  }
+
+  export type GroupMessageUncheckedUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    groupId?: StringFieldUpdateOperationsInput | string
+    senderId?: NullableStringFieldUpdateOperationsInput | string | null
+    isAI?: BoolFieldUpdateOperationsInput | boolean
+    content?: StringFieldUpdateOperationsInput | string
+    replyToId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
+    aiModel?: NullableStringFieldUpdateOperationsInput | string | null
+    replies?: GroupMessageUncheckedUpdateManyWithoutReplyToNestedInput
   }
 
   export type GroupCreateWithoutTasksInput = {
@@ -27377,6 +29230,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -27401,6 +29255,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -27430,6 +29285,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileCreateNestedOneWithoutUserInput
     createdGroups?: GroupCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberCreateNestedManyWithoutUserInput
@@ -27454,6 +29310,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     aiConversations?: AIConversationUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    groupMessageReactions?: GroupMessageReactionUncheckedCreateNestedManyWithoutUserInput
     aiProfile?: UserAIProfileUncheckedCreateNestedOneWithoutUserInput
     createdGroups?: GroupUncheckedCreateNestedManyWithoutCreatorInput
     groupMembers?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
@@ -27559,6 +29416,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -27583,6 +29441,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -27618,6 +29477,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -27642,6 +29502,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -27786,6 +29647,13 @@ export namespace Prisma {
   }
 
   export type ReactionCreateManyUserInput = {
+    id?: string
+    emoji: string
+    messageId: string
+    createdAt?: Date | string
+  }
+
+  export type GroupMessageReactionCreateManyUserInput = {
     id?: string
     emoji: string
     messageId: string
@@ -27996,6 +29864,27 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type GroupMessageReactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    message?: GroupMessageUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type GroupMessageReactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GroupMessageReactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type GroupUpdateWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -28068,6 +29957,7 @@ export namespace Prisma {
     replyTo?: GroupMessageUpdateOneWithoutRepliesNestedInput
     replies?: GroupMessageUpdateManyWithoutReplyToNestedInput
     group?: GroupUpdateOneRequiredWithoutMessagesNestedInput
+    reactions?: GroupMessageReactionUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateWithoutSenderInput = {
@@ -28082,6 +29972,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
     aiModel?: NullableStringFieldUpdateOperationsInput | string | null
     replies?: GroupMessageUncheckedUpdateManyWithoutReplyToNestedInput
+    reactions?: GroupMessageReactionUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateManyWithoutSenderInput = {
@@ -28211,6 +30102,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUpdateManyWithoutUserNestedInput
@@ -28235,6 +30127,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     aiConversations?: AIConversationUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    groupMessageReactions?: GroupMessageReactionUncheckedUpdateManyWithoutUserNestedInput
     aiProfile?: UserAIProfileUncheckedUpdateOneWithoutUserNestedInput
     createdGroups?: GroupUncheckedUpdateManyWithoutCreatorNestedInput
     groupMembers?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -28506,6 +30399,7 @@ export namespace Prisma {
     replyTo?: GroupMessageUpdateOneWithoutRepliesNestedInput
     replies?: GroupMessageUpdateManyWithoutReplyToNestedInput
     sender?: UserUpdateOneWithoutGroupMessagesNestedInput
+    reactions?: GroupMessageReactionUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateWithoutGroupInput = {
@@ -28520,6 +30414,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
     aiModel?: NullableStringFieldUpdateOperationsInput | string | null
     replies?: GroupMessageUncheckedUpdateManyWithoutReplyToNestedInput
+    reactions?: GroupMessageReactionUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateManyWithoutGroupInput = {
@@ -28592,6 +30487,13 @@ export namespace Prisma {
     aiModel?: string | null
   }
 
+  export type GroupMessageReactionCreateManyMessageInput = {
+    id?: string
+    emoji: string
+    userId: string
+    createdAt?: Date | string
+  }
+
   export type GroupMessageUpdateWithoutReplyToInput = {
     id?: StringFieldUpdateOperationsInput | string
     isAI?: BoolFieldUpdateOperationsInput | boolean
@@ -28604,6 +30506,7 @@ export namespace Prisma {
     replies?: GroupMessageUpdateManyWithoutReplyToNestedInput
     group?: GroupUpdateOneRequiredWithoutMessagesNestedInput
     sender?: UserUpdateOneWithoutGroupMessagesNestedInput
+    reactions?: GroupMessageReactionUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateWithoutReplyToInput = {
@@ -28618,6 +30521,7 @@ export namespace Prisma {
     deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
     aiModel?: NullableStringFieldUpdateOperationsInput | string | null
     replies?: GroupMessageUncheckedUpdateManyWithoutReplyToNestedInput
+    reactions?: GroupMessageReactionUncheckedUpdateManyWithoutMessageNestedInput
   }
 
   export type GroupMessageUncheckedUpdateManyWithoutReplyToInput = {
@@ -28631,6 +30535,27 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedForUsers?: GroupMessageUpdatedeletedForUsersInput | string[]
     aiModel?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type GroupMessageReactionUpdateWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutGroupMessageReactionsNestedInput
+  }
+
+  export type GroupMessageReactionUncheckedUpdateWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GroupMessageReactionUncheckedUpdateManyWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TaskReminderCreateManyTaskInput = {

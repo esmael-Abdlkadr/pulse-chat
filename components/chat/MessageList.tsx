@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useCallback, useMemo } from 'react'
+import { useEffect, useRef, useCallback, useMemo, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { MessageBubble } from './MessageBubble'
 import { MessageActions } from './MessageActions'
@@ -39,7 +39,6 @@ interface MessageListProps {
   hasMore?: boolean
   onLoadMore?: () => void
   onReact?: (messageId: string, emoji: string) => void
-  sessionId: string
 }
 
 export function MessageList({
@@ -49,7 +48,6 @@ export function MessageList({
   hasMore,
   onLoadMore,
   onReact,
-  sessionId: _sessionId,
 }: MessageListProps) {
   const { data: session } = useSession()
   const { setReplyingTo } = useChatStore()
@@ -57,7 +55,7 @@ export function MessageList({
   const isInitialLoad = useRef(true)
   const prevMessageCount = useRef(0)
   const isNearBottom = useRef(true)
-  const newMessageIds = useRef<Set<string>>(new Set())
+  const [newMessageIds, setNewMessageIds] = useState<Set<string>>(new Set())
 
   const lastOwnMessageId = useMemo(() => {
     const ownMessages = messages.filter((m) => m.senderId === session?.user?.id)
@@ -104,11 +102,16 @@ export function MessageList({
 
     // Track new messages for animation
     const newMessages = messages.slice(prevMessageCount.current)
-    newMessages.forEach((m) => newMessageIds.current.add(m.id))
+    const newIds = new Set(newMessages.map((m) => m.id))
+    setNewMessageIds((prev) => new Set([...prev, ...newIds]))
     
     // Clear animation after it plays
     setTimeout(() => {
-      newMessages.forEach((m) => newMessageIds.current.delete(m.id))
+      setNewMessageIds((prev) => {
+        const updated = new Set(prev)
+        newIds.forEach((id) => updated.delete(id))
+        return updated
+      })
     }, 500)
 
     const lastMessage = messages[messages.length - 1]
@@ -195,7 +198,7 @@ export function MessageList({
           const prevMessage = messages[index - 1]
           const showAvatar = !prevMessage || prevMessage.senderId !== message.senderId
           const isLastOwn = message.id === lastOwnMessageId
-          const isNew = newMessageIds.current.has(message.id)
+          const isNew = newMessageIds.has(message.id)
 
           return (
             <div 
@@ -205,6 +208,7 @@ export function MessageList({
             >
               <MessageActions
                 messageId={message.id}
+                content={message.content}
                 isOwn={isOwn}
                 onReply={() => handleReply(message)}
                 onReact={(emoji) => handleReact(message.id, emoji)}

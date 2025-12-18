@@ -8,28 +8,29 @@ datasource db {
 }
 
 model User {
-  id               String           @id @default(cuid())
-  email            String           @unique
-  name             String?
-  image            String?
-  password         String?
-  emailVerified    DateTime?
-  lastSeen         DateTime         @default(now())
-  isOnline         Boolean          @default(false)
-  preferredAIModel String           @default("gemini")
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
-  messages         Message[]
-  sessions         ChatSession[]    @relation("ChatParticipants")
-  accounts         Account[]
-  aiConversations  AIConversation[]
-  reactions        Reaction[]
-  aiProfile        UserAIProfile?
-  createdGroups    Group[]          @relation("GroupCreator")
-  groupMembers     GroupMember[]
-  groupMessages    GroupMessage[]   @relation("GroupMessageSender")
-  assignedTasks    GroupTask[]      @relation("TaskAssignee")
-  createdTasks     GroupTask[]      @relation("TaskCreator")
+  id                    String                 @id @default(cuid())
+  email                 String                 @unique
+  name                  String?
+  image                 String?
+  password              String?
+  emailVerified         DateTime?
+  lastSeen              DateTime               @default(now())
+  isOnline              Boolean                @default(false)
+  preferredAIModel      String                 @default("gemini")
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  messages              Message[]
+  sessions              ChatSession[]          @relation("ChatParticipants")
+  accounts              Account[]
+  aiConversations       AIConversation[]
+  reactions             Reaction[]
+  groupMessageReactions GroupMessageReaction[]
+  aiProfile             UserAIProfile?
+  createdGroups         Group[]                @relation("GroupCreator")
+  groupMembers          GroupMember[]
+  groupMessages         GroupMessage[]         @relation("GroupMessageSender")
+  assignedTasks         GroupTask[]            @relation("TaskAssignee")
+  createdTasks          GroupTask[]            @relation("TaskCreator")
 }
 
 model UserAIProfile {
@@ -188,25 +189,39 @@ model GroupMember {
 }
 
 model GroupMessage {
-  id              String         @id @default(cuid())
+  id              String                  @id @default(cuid())
   groupId         String
   senderId        String?
-  isAI            Boolean        @default(false)
-  content         String         @db.Text
+  isAI            Boolean                 @default(false)
+  content         String                  @db.Text
   replyToId       String?
-  replyTo         GroupMessage?  @relation("GroupMessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
-  replies         GroupMessage[] @relation("GroupMessageReplies")
-  group           Group          @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  sender          User?          @relation("GroupMessageSender", fields: [senderId], references: [id])
-  createdAt       DateTime       @default(now())
+  replyTo         GroupMessage?           @relation("GroupMessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies         GroupMessage[]          @relation("GroupMessageReplies")
+  group           Group                   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  sender          User?                   @relation("GroupMessageSender", fields: [senderId], references: [id])
+  reactions       GroupMessageReaction[]
+  createdAt       DateTime                @default(now())
   editedAt        DateTime?
   deletedAt       DateTime?
-  deletedForUsers String[]       @default([])
+  deletedForUsers String[]                @default([])
   aiModel         String?
 
   @@index([groupId])
   @@index([senderId])
   @@index([replyToId])
+}
+
+model GroupMessageReaction {
+  id        String       @id @default(cuid())
+  emoji     String
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messageId String
+  message   GroupMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+
+  @@unique([userId, messageId, emoji])
+  @@index([messageId])
 }
 
 model GroupTask {

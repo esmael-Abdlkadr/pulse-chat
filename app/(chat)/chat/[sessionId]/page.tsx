@@ -124,7 +124,6 @@ export default function ChatSessionPage({ params }: ChatSessionPageProps) {
         hasMore={hasMore}
         onLoadMore={loadMore}
         onReact={handleReact}
-        sessionId={sessionId}
       />
 
       {typingUsers.length > 0 && (

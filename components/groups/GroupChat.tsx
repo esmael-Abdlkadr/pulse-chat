@@ -23,6 +23,7 @@ interface GroupChatProps {
   onCancelEdit: () => void
   onDeleteForMe: (messageId: string) => void
   onDeleteForAll: (messageId: string) => void
+  onReact: (messageId: string, emoji: string) => void
 }
 
 export function GroupChat({
@@ -42,6 +43,7 @@ export function GroupChat({
   onCancelEdit,
   onDeleteForMe,
   onDeleteForAll,
+  onReact,
 }: GroupChatProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -61,8 +63,8 @@ export function GroupChat({
   }
 
   return (
-    <div className="flex flex-col flex-1 min-h-0">
-      <div ref={scrollRef} className="flex-1 overflow-y-auto">
+    <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden">
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center p-8 text-center">
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
@@ -98,10 +100,13 @@ export function GroupChat({
                   editedAt={msg.editedAt}
                   isDeleted={msg.isDeleted}
                   replyTo={msg.replyTo}
+                  reactions={msg.reactions}
+                  currentUserId={currentUserId}
                   onReply={() => onReply(msg)}
                   onEdit={() => onEdit(msg)}
                   onDeleteForMe={() => onDeleteForMe(msg.id)}
                   onDeleteForAll={() => onDeleteForAll(msg.id)}
+                  onReact={(emoji) => onReact(msg.id, emoji)}
                 />
               )
             })}

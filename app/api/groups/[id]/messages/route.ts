@@ -49,6 +49,13 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
             },
           },
         },
+        reactions: {
+          include: {
+            user: {
+              select: { id: true, name: true, image: true },
+            },
+          },
+        },
       },
       orderBy: { createdAt: 'asc' },
       take: limit,
@@ -80,11 +87,19 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
               isDeleted: m.replyTo.deletedAt !== null,
             }
           : null,
+        reactions: m.reactions.map((r) => ({
+          id: r.id,
+          emoji: r.emoji,
+          userId: r.userId,
+          userName: r.user.name,
+          userImage: r.user.image,
+        })),
       }
     })
 
     return NextResponse.json(formattedMessages)
-  } catch {
+  } catch (error) {
+    console.error('Failed to fetch messages:', error)
     return NextResponse.json({ error: 'Failed to fetch messages' }, { status: 500 })
   }
 }

@@ -106,7 +106,7 @@ export function MessageBubble({
         <div
           onClick={handleTap}
           className={cn(
-            'rounded-2xl px-4 py-2 max-w-full relative cursor-pointer select-none',
+            'rounded-2xl px-4 py-2 max-w-full relative cursor-pointer select-text',
             isOwn
               ? 'bg-primary text-primary-foreground rounded-br-md'
               : 'bg-muted rounded-bl-md'

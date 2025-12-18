@@ -188,6 +188,40 @@ export default function GroupChatPage() {
     }
   }, [groupId, deleteMessage])
 
+  const handleReact = useCallback(async (messageId: string, emoji: string) => {
+    const userId = session?.user?.id
+    if (!userId) return
+
+    const msg = (messages[groupId] || []).find((m) => m.id === messageId)
+    const hasOwnReaction = msg?.reactions?.some(
+      (r) => r.emoji === emoji && r.userId === userId
+    )
+
+    if (hasOwnReaction) {
+      // Optimistic remove
+      useGroupStore.getState().removeReaction(groupId, messageId, emoji, userId)
+      await fetch(`/api/groups/${groupId}/messages/${messageId}/reactions`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emoji }),
+      })
+    } else {
+      // Optimistic add
+      useGroupStore.getState().addReaction(groupId, messageId, {
+        id: `temp-${Date.now()}`,
+        emoji,
+        userId,
+        userName: session?.user?.name || null,
+        userImage: session?.user?.image || null,
+      })
+      await fetch(`/api/groups/${groupId}/messages/${messageId}/reactions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ emoji }),
+      })
+    }
+  }, [session, groupId, messages])
+
   const handleSendMessage = useCallback(
     async (content: string, replyToId?: string) => {
       if (!session?.user?.id || !activeGroup) return
@@ -430,7 +464,7 @@ export default function GroupChatPage() {
   const groupMessages = messages[groupId] || []
 
   return (
-    <div className="flex h-full pb-14 md:pb-0 md:gap-4">
+    <div className="flex h-full pb-14 md:pb-0 md:gap-4 overflow-hidden">
       <div className="fixed top-16 left-2 z-50 md:hidden">
         <Button
           variant="outline"
@@ -479,7 +513,7 @@ export default function GroupChatPage() {
         />
       </aside>
 
-      <main className="flex-1 flex flex-col min-w-0">
+      <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {activeGroup ? (
           <>
             <GroupHeader
@@ -503,6 +537,7 @@ export default function GroupChatPage() {
               onCancelEdit={clearEditingMessage}
               onDeleteForMe={handleDeleteForMe}
               onDeleteForAll={handleDeleteForAll}
+              onReact={handleReact}
             />
           </>
         ) : (

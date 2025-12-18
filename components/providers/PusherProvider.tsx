@@ -186,6 +186,7 @@ export function useSessionChannel(sessionId: string | null) {
 
 // Hook for subscribing to group channels
 export function useGroupChannel(groupId: string | null) {
+  const { data: session } = useSession()
   const { addChannel, removeChannel, getChannel } = usePusherStore()
   const {
     addMessage,
@@ -194,6 +195,8 @@ export function useGroupChannel(groupId: string | null) {
     clearStreamingContent,
     editMessage,
     deleteMessage,
+    addReaction,
+    removeReaction,
     activeGroupId,
   } = useGroupStore()
 
@@ -208,8 +211,12 @@ export function useGroupChannel(groupId: string | null) {
     const channel = pusher.subscribe(channelName)
     addChannel(channelName, channel)
 
+    const currentUserId = session?.user?.id
+
     channel.bind('message:new', (data: { message: GroupMessage }) => {
       if (!data?.message?.id) return
+      // Skip if this is the current user's message (already added optimistically)
+      if (data.message.senderId === currentUserId) return
       addMessage(groupId, data.message)
       if (groupId !== activeGroupId) {
         playNotificationSound()
@@ -248,11 +255,23 @@ export function useGroupChannel(groupId: string | null) {
       console.log('Task done:', data)
     })
 
+    channel.bind('reaction:added', (data: { 
+      messageId: string; 
+      reaction: { id: string; emoji: string; userId: string; userName: string | null; userImage: string | null } 
+    }) => {
+      addReaction(groupId, data.messageId, data.reaction)
+    })
+
+    channel.bind('reaction:removed', (data: { messageId: string; emoji: string; userId: string }) => {
+      removeReaction(groupId, data.messageId, data.emoji, data.userId)
+    })
+
     return () => {
       pusher.unsubscribe(channelName)
       removeChannel(channelName)
     }
-  }, [groupId, addChannel, removeChannel, getChannel, addMessage, activeGroupId, 
-      setAiTyping, appendStreamingContent, clearStreamingContent, editMessage, deleteMessage])
+  }, [groupId, session?.user?.id, addChannel, removeChannel, getChannel, addMessage, activeGroupId, 
+      setAiTyping, appendStreamingContent, clearStreamingContent, editMessage, deleteMessage,
+      addReaction, removeReaction])
 }
 
